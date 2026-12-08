@@ -1,0 +1,469 @@
+# Margin word set · format v1
+# title: 기초신경과학 Neuroscience
+# No syllabus given; built from the 2026-1 의학과 1학년 schedule: 신경조직, 신경계 발생, 시냅스, 신경 제어,
+# 특수감각기, 체성감각, 시각, 청각, 평형감각, 후각·미각, 퇴행성 뇌질환, 뇌정신 질환, 척수, 종뇌, 대뇌피질,
+# 시상·시상하부, 뇌실·뇌척수액, 뇌줄기(연수·교뇌·중뇌), 소뇌, 기저핵, 운동계, 신경학적 검사, 신경해부 실습.
+
+# --- shortcuts ---
+cns = CNS
+pns = PNS
+ans = ANS
+sns = sympathetic nervous system
+psns = parasympathetic nervous system
+csf = CSF
+bbb = blood–brain barrier
+ach = acetylcholine
+ne = norepinephrine
+epin = epinephrine
+da = dopamine
+5ht = 5-HT
+gaba = GABA
+glu = glutamate
+nmda = NMDA receptor
+ampa = AMPA receptor
+nachr = nicotinic ACh receptor
+machr = muscarinic ACh receptor
+gpcr = GPCR
+epsp = EPSP
+ipsp = IPSP
+ltp = long-term potentiation
+ltd = long-term depression
+rmp = resting membrane potential
+ap = action potential
+nt = neurotransmitter
+umn = upper motor neuron
+lmn = lower motor neuron
+drg = dorsal root ganglion
+dcml = dorsal column–medial lemniscus
+stt = spinothalamic tract
+cst = corticospinal tract
+lcst = lateral corticospinal tract
+scbt = spinocerebellar tract
+mlf = MLF
+ras = reticular activating system
+vpl = VPL
+vpm = VPM
+lgn = LGN
+mgn = MGN
+snc = substantia nigra pars compacta
+snr = substantia nigra pars reticulata
+gpe = globus pallidus externus
+gpi = globus pallidus internus
+stn = subthalamic nucleus
+pfc = prefrontal cortex
+m1 = M1
+s1 = S1
+v1c = V1
+a1 = A1
+cn = cranial nerve
+cn1 = CN I
+cn2 = CN II
+cn3 = CN III
+cn4 = CN IV
+cn5 = CN V
+cn6 = CN VI
+cn7 = CN VII
+cn8 = CN VIII
+cn9 = CN IX
+cn10 = CN X
+cn11 = CN XI
+cn12 = CN XII
+rgc = retinal ganglion cell
+ohc = outer hair cell
+vor = vestibulo-ocular reflex
+scc = semicircular canal
+pd = Parkinson disease
+alz = Alzheimer disease
+hd = Huntington disease
+als = ALS
+msd = multiple sclerosis
+mdd = major depressive disorder
+scz = schizophrenia
+dtr = deep tendon reflex
+romb = Romberg test
+gcs = GCS
+mri = MRI
+eeg = EEG
+emg = EMG
+ncv = nerve conduction velocity
+
+# --- words: English ---
+neuroscience
+neuron
+dendrite
+axon
+axon hillock
+soma
+neuroglia
+myelination
+neural tube
+neural crest
+neural plate
+neurulation
+prosencephalon
+mesencephalon
+rhombencephalon
+telencephalon
+diencephalon
+metencephalon
+myelencephalon
+alar plate
+basal plate
+synapse
+chemical synapse
+electrical synapse
+synaptic vesicle
+exocytosis
+neurotransmitter
+neuromodulator
+presynaptic
+postsynaptic
+synaptic plasticity
+long-term potentiation
+long-term depression
+acetylcholine
+norepinephrine
+dopamine
+serotonin
+glutamate
+glycine
+neuropeptide
+autonomic nervous system
+sympathetic
+parasympathetic
+preganglionic
+postganglionic
+sensory receptor
+receptor potential
+adaptation
+receptive field
+somatosensory
+mechanoreceptor
+thermoreceptor
+nociceptor
+proprioception
+dermatome
+dorsal column
+medial lemniscus
+spinothalamic tract
+pain modulation
+gate control
+referred pain
+vision
+retina
+photoreceptor
+rod
+cone
+phototransduction
+bipolar cell
+ganglion cell
+optic chiasm
+optic tract
+lateral geniculate nucleus
+visual cortex
+visual field
+pupillary reflex
+accommodation
+hearing
+cochlea
+organ of Corti
+basilar membrane
+hair cell
+tonotopy
+auditory pathway
+vestibular system
+semicircular canal
+utricle
+saccule
+vestibulo-ocular reflex
+olfaction
+olfactory bulb
+gustation
+taste bud
+neurodegenerative disease
+Alzheimer disease
+Parkinson disease
+Huntington disease
+amyotrophic lateral sclerosis
+multiple sclerosis
+psychiatric disorder
+schizophrenia
+depression
+spinal cord
+gray matter
+white matter
+dorsal horn
+ventral horn
+lateral horn
+spinal reflex
+stretch reflex
+withdrawal reflex
+cerebral hemisphere
+cerebral cortex
+frontal lobe
+parietal lobe
+temporal lobe
+occipital lobe
+insula
+limbic system
+hippocampus
+amygdala
+corpus callosum
+internal capsule
+Broca area
+Wernicke area
+precentral gyrus
+postcentral gyrus
+central sulcus
+lateral sulcus
+thalamus
+hypothalamus
+pituitary
+ventricular system
+lateral ventricle
+third ventricle
+fourth ventricle
+cerebral aqueduct
+choroid plexus
+cerebrospinal fluid
+arachnoid granulation
+brainstem
+medulla oblongata
+pons
+midbrain
+cranial nerve nucleus
+reticular formation
+cerebral peduncle
+superior colliculus
+inferior colliculus
+red nucleus
+substantia nigra
+cerebellum
+cerebellar peduncle
+Purkinje cell
+vermis
+deep cerebellar nuclei
+basal ganglia
+striatum
+caudate nucleus
+putamen
+globus pallidus
+subthalamic nucleus
+direct pathway
+indirect pathway
+motor system
+motor cortex
+corticospinal tract
+pyramidal tract
+upper motor neuron
+lower motor neuron
+spasticity
+rigidity
+ataxia
+neurological examination
+mental status
+deep tendon reflex
+Babinski sign
+Romberg test
+circle of Willis
+middle cerebral artery
+anterior cerebral artery
+posterior cerebral artery
+basilar artery
+vertebral artery
+
+# --- words: 한국어 ---
+기초신경과학
+신경과학
+신경세포
+뉴런
+가지돌기
+축삭
+축삭둔덕
+세포체
+신경아교세포
+말이집형성
+신경계발생
+신경관
+신경능선
+신경판
+신경관형성
+앞뇌
+중간뇌
+마름뇌
+종뇌
+사이뇌
+뒤뇌
+숨뇌
+날개판
+바닥판
+시냅스
+화학시냅스
+전기시냅스
+시냅스소포
+신경전달물질
+신경조절물질
+시냅스전
+시냅스후
+흥분성시냅스후전위
+억제성시냅스후전위
+시냅스가소성
+장기강화
+장기저하
+아세틸콜린
+노르에피네프린
+도파민
+세로토닌
+글루탐산
+가바
+글라이신
+신경펩타이드
+신경제어
+자율신경계
+교감신경
+부교감신경
+신경절이전
+신경절이후
+특수감각기
+감각수용기
+수용기전위
+순응
+수용장
+감각기전
+체성감각
+기계수용기
+온도수용기
+통각수용기
+고유감각
+피부분절
+뒤기둥
+안쪽섬유띠
+척수시상로
+통증조절
+관문조절설
+연관통
+시각
+망막
+광수용체
+막대세포
+원뿔세포
+광전달
+양극세포
+신경절세포
+시각교차
+시각로
+가쪽무릎체
+시각피질
+시야
+동공반사
+조절반사
+청각
+달팽이
+코르티기관
+바닥막
+털세포
+음위상배열
+청각경로
+평형감각
+전정계
+반고리관
+타원주머니
+둥근주머니
+전정안반사
+후각
+후각망울
+미각
+맛봉오리
+퇴행성뇌질환
+알츠하이머병
+파킨슨병
+헌팅턴병
+근위축측삭경화증
+다발경화증
+뇌정신질환
+조현병
+우울증
+척수
+회색질
+백색질
+뒤뿔
+앞뿔
+가쪽뿔
+척수반사
+신장반사
+움츠림반사
+척수분리
+대뇌반구
+대뇌피질
+이마엽
+마루엽
+관자엽
+뒤통수엽
+섬엽
+둘레계통
+해마
+편도체
+뇌들보
+속섬유막
+브로카영역
+베르니케영역
+중심앞이랑
+중심뒤이랑
+중심고랑
+가쪽고랑
+시상
+시상하부
+뇌하수체
+뇌실
+뇌척수액
+가쪽뇌실
+셋째뇌실
+넷째뇌실
+중간뇌수도관
+맥락얼기
+거미막과립
+뇌줄기
+연수
+교뇌
+중뇌
+뇌신경핵
+그물체
+대뇌다리
+위둔덕
+아래둔덕
+적색핵
+흑질
+소뇌
+소뇌다리
+푸르키네세포
+소뇌벌레
+소뇌핵
+기저핵
+선조체
+꼬리핵
+조가비핵
+창백핵
+시상밑핵
+직접경로
+간접경로
+운동계
+운동피질
+피질척수로
+추체로
+위운동신경세포
+아래운동신경세포
+경직
+강직
+운동실조
+신경학적검사
+의식상태
+심부건반사
+바빈스키징후
+롬베르크검사
+윌리스고리
+중간대뇌동맥
+앞대뇌동맥
+뒤대뇌동맥
+뇌바닥동맥
+척추동맥
+신경해부

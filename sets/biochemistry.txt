@@ -1,0 +1,443 @@
+# Margin word set · format v1
+# title: 생화학 Biochemistry
+# Based on 생화학2 (대사생화학) syllabus: 완충액, 효소, 생체분자, 에너지 대사, 당질·지질·아미노산·핵산 대사,
+# 호르몬, 비타민과 무기질, 조직 대사. Textbook: Marks' Basic Medical Biochemistry 6e.
+
+# --- shortcuts: notation ---
+atp = ATP
+adp = ADP
+amp = AMP
+camp = cAMP
+gtp = GTP
+nad+ = NAD⁺
+nadh = NADH
+nadp+ = NADP⁺
+nadph = NADPH
+fad = FAD
+fadh2 = FADH₂
+acoa = acetyl-CoA
+mcoa = malonyl-CoA
+scoa = succinyl-CoA
+hmgcoa = HMG-CoA
+coa = CoA
+g6p = glucose 6-phosphate
+f6p = fructose 6-phosphate
+f16bp = fructose 1,6-bisphosphate
+f26bp = fructose 2,6-bisphosphate
+g1p = glucose 1-phosphate
+ga3p = glyceraldehyde 3-phosphate
+dhap = DHAP
+pep = phosphoenolpyruvate
+oaa = oxaloacetate
+akg = α-ketoglutarate
+udpg = UDP-glucose
+prpp = PRPP
+sam = S-adenosylmethionine
+thf = tetrahydrofolate
+plp = pyridoxal phosphate
+tpp = thiamine pyrophosphate
+bh4 = tetrahydrobiopterin
+pka = pKa
+km = Kₘ
+vmax = Vₘₐₓ
+kcat = k꜀ₐₜ
+dg = ΔG
+dg0 = ΔG°′
+h+ = H⁺
+hco3- = HCO₃⁻
+nh4+ = NH₄⁺
+pi = Pᵢ
+ppi = PPᵢ
+ldl = LDL
+hdl = HDL
+vldl = VLDL
+idl = IDL
+tg = triglyceride
+ffa = free fatty acid
+fa = fatty acid
+pl = phospholipid
+ch = cholesterol
+apob = apo B-100
+apoe = apo E
+apoc2 = apo C-II
+lpl = lipoprotein lipase
+hsl = hormone-sensitive lipase
+cpt1 = CPT-I
+mct = medium-chain triglyceride
+dna = DNA
+rna = RNA
+mrna = mRNA
+imp = IMP
+dntp = dNTP
+
+# --- shortcuts: pathways and enzymes ---
+gly = glycolysis
+gng = gluconeogenesis
+glygen = glycogenesis
+glylys = glycogenolysis
+tca = TCA cycle
+etcc = electron transport chain
+oxphos = oxidative phosphorylation
+ppp = pentose phosphate pathway
+betaox = β-oxidation
+fas = fatty acid synthesis
+kb = ketone bodies
+uc = urea cycle
+pdh = pyruvate dehydrogenase
+pc = pyruvate carboxylase
+pepck = PEPCK
+pfk1 = PFK-1
+pfk2 = PFK-2
+hk = hexokinase
+gk = glucokinase
+pk = pyruvate kinase
+g6pd = G6PD
+g6pase = glucose-6-phosphatase
+gs = glycogen synthase
+gp = glycogen phosphorylase
+acc = acetyl-CoA carboxylase
+hmgr = HMG-CoA reductase
+cps1 = CPS I
+otc = ornithine transcarbamoylase
+ast = AST
+alt = ALT
+ldh = lactate dehydrogenase
+pku = phenylketonuria
+msud = maple syrup urine disease
+mmk = Michaelis–Menten
+lwb = Lineweaver–Burk
+hh = Henderson–Hasselbalch
+compinh = competitive inhibition
+ncompinh = noncompetitive inhibition
+uncompinh = uncompetitive inhibition
+allo = allosteric
+coenz = coenzyme
+substr = substrate
+rls = rate-limiting step
+rle = rate-limiting enzyme
+vit = vitamin
+vitb12 = vitamin B₁₂
+vitd = vitamin D
+
+# --- words: English ---
+buffer
+Henderson-Hasselbalch equation
+bicarbonate buffer
+phosphate buffer
+amphoteric
+isoelectric point
+enzyme kinetics
+Michaelis constant
+catalytic efficiency
+competitive inhibitor
+noncompetitive inhibitor
+irreversible inhibitor
+allosteric regulation
+cooperativity
+covalent modification
+phosphorylation
+dephosphorylation
+zymogen
+isozyme
+cofactor
+coenzyme
+prosthetic group
+transition state
+activation energy
+carbohydrate
+monosaccharide
+disaccharide
+polysaccharide
+glycosidic bond
+amino acid
+peptide bond
+nucleotide
+nucleoside
+phospholipid
+sphingolipid
+glycolipid
+eicosanoid
+prostaglandin
+thromboxane
+leukotriene
+bioenergetics
+high-energy bond
+substrate-level phosphorylation
+oxidative phosphorylation
+chemiosmotic
+proton gradient
+ATP synthase
+uncoupling protein
+cytochrome
+ubiquinone
+reactive oxygen species
+glycolysis
+gluconeogenesis
+glycogenesis
+glycogenolysis
+glycogen synthase
+glycogen phosphorylase
+branching enzyme
+debranching enzyme
+glycogen storage disease
+hexokinase
+glucokinase
+phosphofructokinase
+pyruvate kinase
+pyruvate dehydrogenase
+pyruvate carboxylase
+lactate dehydrogenase
+Cori cycle
+glucose-alanine cycle
+pentose phosphate pathway
+glucose-6-phosphate dehydrogenase
+transketolase
+fructose metabolism
+galactose metabolism
+galactosemia
+hereditary fructose intolerance
+citric acid cycle
+tricarboxylic acid cycle
+isocitrate dehydrogenase
+alpha-ketoglutarate dehydrogenase
+succinate dehydrogenase
+anaplerotic
+fatty acid synthesis
+fatty acid oxidation
+beta-oxidation
+carnitine shuttle
+carnitine palmitoyltransferase
+acetyl-CoA carboxylase
+fatty acid synthase
+desaturase
+elongation
+ketogenesis
+ketolysis
+ketone body
+acetoacetate
+beta-hydroxybutyrate
+ketoacidosis
+triacylglycerol
+lipolysis
+lipogenesis
+hormone-sensitive lipase
+lipoprotein lipase
+chylomicron
+lipoprotein
+apolipoprotein
+cholesterol synthesis
+HMG-CoA reductase
+statin
+bile acid
+steroid hormone
+familial hypercholesterolemia
+transamination
+deamination
+aminotransferase
+glutamate dehydrogenase
+urea cycle
+carbamoyl phosphate synthetase
+ornithine
+citrulline
+argininosuccinate
+hyperammonemia
+glucogenic
+ketogenic
+essential amino acid
+phenylketonuria
+homocystinuria
+alkaptonuria
+maple syrup urine disease
+one-carbon metabolism
+tetrahydrofolate
+methylation
+heme synthesis
+porphyria
+bilirubin
+purine
+pyrimidine
+de novo synthesis
+salvage pathway
+ribonucleotide reductase
+thymidylate synthase
+uric acid
+gout
+Lesch-Nyhan syndrome
+hormone receptor
+second messenger
+signal transduction
+insulin
+glucagon
+epinephrine
+cortisol
+thyroid hormone
+water-soluble vitamin
+fat-soluble vitamin
+thiamine
+riboflavin
+niacin
+pantothenic acid
+pyridoxine
+biotin
+folate
+cobalamin
+ascorbic acid
+retinol
+calciferol
+tocopherol
+vitamin K
+iron
+zinc
+copper
+selenium
+iodine
+tissue metabolism
+well-fed state
+fasting state
+starvation
+liver metabolism
+muscle metabolism
+brain metabolism
+
+# --- words: 한국어 ---
+완충액
+완충작용
+등전점
+효소
+효소반응속도론
+미카엘리스상수
+경쟁적억제
+비경쟁적억제
+무경쟁적억제
+비가역적억제
+다른자리입체성조절
+알로스테릭
+보조효소
+보조인자
+동위효소
+효소원
+활성화에너지
+전이상태
+생체분자
+탄수화물
+단당류
+이당류
+다당류
+아미노산
+펩타이드결합
+뉴클레오타이드
+뉴클레오사이드
+인지질
+스핑고지질
+에이코사노이드
+프로스타글란딘
+세포에너지대사
+고에너지결합
+기질수준인산화
+산화적인산화
+전자전달계
+화학삼투
+양성자기울기
+짝풀림단백질
+활성산소
+당질대사
+해당과정
+포도당신생합성
+글리코겐합성
+글리코겐분해
+글리코겐축적병
+육탄당인산화효소
+포도당인산화효소
+인산과당인산화효소
+피루브산인산화효소
+피루브산탈수소효소
+피루브산카복실화효소
+젖산탈수소효소
+코리회로
+오탄당인산경로
+포도당-6-인산탈수소효소
+과당대사
+갈락토스대사
+갈락토스혈증
+시트르산회로
+트라이카복실산회로
+보충반응
+지질대사
+지방산합성
+지방산산화
+베타산화
+카르니틴
+아세틸조효소A
+말로닐조효소A
+케톤체
+케톤생성
+케톤산증
+중성지방
+지방분해
+지방생성
+지단백질
+아포지단백질
+킬로미크론
+저밀도지단백질
+고밀도지단백질
+콜레스테롤합성
+담즙산
+스테로이드호르몬
+가족성고콜레스테롤혈증
+아미노산대사
+아미노기전이반응
+탈아미노반응
+아미노기전이효소
+요소회로
+고암모니아혈증
+당생성아미노산
+케톤생성아미노산
+필수아미노산
+페닐케톤뇨증
+호모시스틴뇨증
+단풍당밀뇨병
+일탄소대사
+엽산
+헴합성
+포르피린증
+빌리루빈
+핵산대사
+퓨린
+피리미딘
+새로합성경로
+재활용경로
+리보뉴클레오타이드환원효소
+요산
+통풍
+호르몬
+이차전령
+신호전달
+인슐린
+글루카곤
+에피네프린
+코르티솔
+갑상샘호르몬
+비타민
+무기질
+수용성비타민
+지용성비타민
+티아민
+리보플라빈
+나이아신
+판토텐산
+피리독신
+비오틴
+코발라민
+아스코르브산
+철
+아연
+구리
+셀레늄
+아이오딘
+조직대사
+식후상태
+공복상태
+기아상태
+간대사
+근육대사
+뇌대사

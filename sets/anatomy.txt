@@ -1,0 +1,760 @@
+# Margin word set · format v1
+# title: 해부학 Anatomy
+# Based on the 2026-1 의학과 1학년 schedule: 다리, 팔, 등, 가슴, 배, 골반·샅, 머리·목 (with dissection lab).
+# Korean words follow the current 대한해부학회 terms used in the schedule (넙다리, 볼기, 오금, 가슴세로칸 …).
+
+# --- shortcuts ---
+ar = artery
+aa = arteries
+vn = vein
+vv = veins
+nrv = nerve
+nn = nerves
+msc = muscle
+mm = muscles
+lig = ligament
+ligg = ligaments
+tdn = tendon
+br = branch
+brr = branches
+ant = anterior
+post = posterior
+sup = superior
+inf = inferior
+med = medial
+lat = lateral
+prox = proximal
+dist = distal
+superf = superficial
+intmed = intermediate
+ipsi = ipsilateral
+contra = contralateral
+orig = origin
+ins = insertion
+inn = innervation
+bsup = blood supply
+actn = action
+flex = flexion
+ext = extension
+abdn = abduction
+addn = adduction
+medrot = medial rotation
+latrot = lateral rotation
+pron = pronation
+supin = supination
+dflex = dorsiflexion
+pflex = plantar flexion
+inv = inversion
+ev = eversion
+bpl = brachial plexus
+lsp = lumbosacral plexus
+cpl = cervical plexus
+sn = spinal nerve
+drr = dorsal ramus
+vr = ventral ramus
+cn = cranial nerve
+cn1 = CN I
+cn2 = CN II
+cn3 = CN III
+cn4 = CN IV
+cn5 = CN V
+cn6 = CN VI
+cn7 = CN VII
+cn8 = CN VIII
+cn9 = CN IX
+cn10 = CN X
+cn11 = CN XI
+cn12 = CN XII
+v1 = V₁
+v2 = V₂
+v3 = V₃
+ica = internal carotid artery
+eca = external carotid artery
+cca = common carotid artery
+ijv = internal jugular vein
+ejv = external jugular vein
+svc = superior vena cava
+ivc = inferior vena cava
+lad = LAD
+lcx = left circumflex artery
+rca = right coronary artery
+sma = superior mesenteric artery
+ima = inferior mesenteric artery
+smv = superior mesenteric vein
+imv = inferior mesenteric vein
+ctr = celiac trunk
+pv = portal vein
+asis = ASIS
+psis = PSIS
+tmj = TMJ
+scm = sternocleidomastoid
+acl = ACL
+pcl = PCL
+mcl = MCL
+lcl = LCL
+ruq = RUQ
+luq = LUQ
+rlq = RLQ
+llq = LLQ
+tlj = thoracolumbar junction
+ivd = intervertebral disc
+gt = greater trochanter
+gsv = great saphenous vein
+ssv = small saphenous vein
+
+# --- words: English ---
+anatomical position
+sagittal
+coronal
+transverse plane
+superficial
+fascia
+aponeurosis
+retinaculum
+synovial joint
+fibrous joint
+cartilaginous joint
+bursa
+lower limb
+gluteal region
+femoral triangle
+adductor canal
+popliteal fossa
+quadriceps femoris
+rectus femoris
+vastus lateralis
+vastus medialis
+vastus intermedius
+sartorius
+gracilis
+adductor longus
+adductor magnus
+hamstrings
+biceps femoris
+semitendinosus
+semimembranosus
+gluteus maximus
+gluteus medius
+gluteus minimus
+piriformis
+iliopsoas
+tensor fasciae latae
+gastrocnemius
+soleus
+tibialis anterior
+tibialis posterior
+fibularis longus
+femoral nerve
+obturator nerve
+sciatic nerve
+tibial nerve
+common fibular nerve
+deep fibular nerve
+superficial fibular nerve
+superior gluteal nerve
+inferior gluteal nerve
+femoral artery
+deep femoral artery
+popliteal artery
+anterior tibial artery
+posterior tibial artery
+dorsalis pedis
+great saphenous vein
+femur
+patella
+tibia
+fibula
+talus
+calcaneus
+navicular
+cuboid
+cuneiform
+metatarsal
+hip joint
+knee joint
+ankle joint
+menisci
+anterior cruciate ligament
+posterior cruciate ligament
+plantar aponeurosis
+upper limb
+pectoral region
+axilla
+cubital fossa
+carpal tunnel
+anatomical snuffbox
+rotator cuff
+supraspinatus
+infraspinatus
+teres minor
+subscapularis
+deltoid
+pectoralis major
+pectoralis minor
+serratus anterior
+latissimus dorsi
+trapezius
+biceps brachii
+brachialis
+triceps brachii
+coracobrachialis
+pronator teres
+flexor digitorum superficialis
+flexor digitorum profundus
+extensor digitorum
+thenar
+hypothenar
+lumbricals
+interossei
+brachial plexus
+musculocutaneous nerve
+axillary nerve
+radial nerve
+median nerve
+ulnar nerve
+long thoracic nerve
+axillary artery
+brachial artery
+radial artery
+ulnar artery
+palmar arch
+cephalic vein
+basilic vein
+clavicle
+scapula
+humerus
+radius
+ulna
+carpal bones
+scaphoid
+lunate
+glenohumeral joint
+elbow joint
+wrist joint
+vertebral column
+cervical vertebra
+thoracic vertebra
+lumbar vertebra
+sacrum
+coccyx
+intervertebral disc
+nucleus pulposus
+annulus fibrosus
+ligamentum flavum
+erector spinae
+transversospinalis
+suboccipital triangle
+thoracic wall
+intercostal muscle
+intercostal nerve
+internal thoracic artery
+diaphragm
+phrenic nerve
+pleura
+pleural cavity
+costodiaphragmatic recess
+lung
+hilum
+bronchopulmonary segment
+mediastinum
+superior mediastinum
+pericardium
+pericardial sinus
+right atrium
+left ventricle
+coronary artery
+coronary sinus
+tricuspid valve
+mitral valve
+aortic valve
+pulmonary valve
+aortic arch
+brachiocephalic trunk
+thoracic duct
+azygos vein
+vagus nerve
+recurrent laryngeal nerve
+sympathetic trunk
+esophagus
+anterolateral abdominal wall
+rectus abdominis
+external oblique
+internal oblique
+transversus abdominis
+rectus sheath
+linea alba
+inguinal canal
+inguinal ligament
+spermatic cord
+inguinal hernia
+peritoneum
+peritoneal cavity
+greater omentum
+lesser omentum
+omental bursa
+mesentery
+stomach
+duodenum
+jejunum
+ileum
+cecum
+appendix
+colon
+rectum
+liver
+gallbladder
+biliary tree
+pancreas
+spleen
+celiac trunk
+superior mesenteric artery
+inferior mesenteric artery
+hepatic portal vein
+portocaval anastomosis
+kidney
+ureter
+suprarenal gland
+posterior abdominal wall
+psoas major
+quadratus lumborum
+lumbar plexus
+abdominal aorta
+inferior vena cava
+pelvis
+hip bone
+ilium
+ischium
+pubis
+sacroiliac joint
+pubic symphysis
+pelvic floor
+levator ani
+pelvic diaphragm
+internal iliac artery
+pudendal nerve
+urinary bladder
+prostate
+uterus
+ovary
+uterine tube
+perineum
+anal triangle
+urogenital triangle
+ischioanal fossa
+perineal membrane
+skull
+neurocranium
+viscerocranium
+cranial fossa
+foramen magnum
+foramen ovale
+foramen rotundum
+jugular foramen
+meninges
+dura mater
+arachnoid mater
+pia mater
+dural venous sinus
+cavernous sinus
+face
+facial nerve
+trigeminal nerve
+muscles of facial expression
+parotid gland
+temporal fossa
+infratemporal fossa
+pterygopalatine fossa
+muscles of mastication
+masseter
+temporalis
+medial pterygoid
+lateral pterygoid
+maxillary artery
+middle meningeal artery
+orbit
+extraocular muscles
+optic nerve
+oculomotor nerve
+trochlear nerve
+abducens nerve
+ophthalmic artery
+external ear
+middle ear
+internal ear
+tympanic membrane
+auditory ossicles
+nasal cavity
+paranasal sinus
+oral cavity
+tongue
+palate
+pharynx
+larynx
+vocal fold
+thyroid cartilage
+cricoid cartilage
+neck
+cervical fascia
+anterior triangle
+posterior triangle
+carotid sheath
+carotid triangle
+submandibular triangle
+cervical plexus
+hypoglossal nerve
+accessory nerve
+glossopharyngeal nerve
+prevertebral muscles
+thyroid gland
+
+# --- words: 한국어 ---
+해부학적자세
+시상면
+관상면
+수평면
+얕은
+깊은
+근막
+널힘줄
+지지띠
+윤활관절
+섬유관절
+연골관절
+윤활주머니
+다리
+다리총론
+볼기부위
+넙다리
+넙다리앞칸
+넙다리안쪽칸
+넙다리뒤칸
+넙다리삼각
+모음근관
+오금
+오금오목
+종아리
+발
+발바닥
+넙다리네갈래근
+넙다리곧은근
+가쪽넓은근
+안쪽넓은근
+중간넓은근
+넙다리빗근
+두덩정강근
+긴모음근
+큰모음근
+넙다리뒤근육
+넙다리두갈래근
+반힘줄근
+반막근
+큰볼기근
+중간볼기근
+작은볼기근
+궁둥구멍근
+엉덩허리근
+넙다리근막긴장근
+장딴지근
+가자미근
+앞정강근
+뒤정강근
+긴종아리근
+넙다리신경
+폐쇄신경
+궁둥신경
+정강신경
+온종아리신경
+깊은종아리신경
+얕은종아리신경
+위볼기신경
+아래볼기신경
+넙다리동맥
+깊은넙다리동맥
+오금동맥
+앞정강동맥
+뒤정강동맥
+발등동맥
+큰두렁정맥
+작은두렁정맥
+넙다리뼈
+무릎뼈
+정강뼈
+종아리뼈
+목말뼈
+발꿈치뼈
+발배뼈
+입방뼈
+쐐기뼈
+발허리뼈
+엉덩관절
+무릎관절
+발목관절
+반달연골
+앞십자인대
+뒤십자인대
+발바닥널힘줄
+팔
+팔총론
+가슴부위
+어깨
+겨드랑
+겨드랑오목
+위팔
+팔오금
+아래팔
+손
+손목굴
+해부학적코담배갑
+돌림근띠
+가시위근
+가시아래근
+작은원근
+어깨밑근
+어깨세모근
+큰가슴근
+작은가슴근
+앞톱니근
+넓은등근
+등세모근
+위팔두갈래근
+위팔근
+위팔세갈래근
+부리위팔근
+원엎침근
+얕은손가락굽힘근
+깊은손가락굽힘근
+손가락폄근
+엄지두덩
+새끼두덩
+벌레근
+뼈사이근
+팔신경얼기
+근육피부신경
+겨드랑신경
+노신경
+정중신경
+자신경
+긴가슴신경
+겨드랑동맥
+위팔동맥
+노동맥
+자동맥
+손바닥동맥활
+노쪽피부정맥
+자쪽피부정맥
+빗장뼈
+어깨뼈
+위팔뼈
+노뼈
+자뼈
+손목뼈
+손배뼈
+반달뼈
+어깨관절
+팔꿉관절
+손목관절
+등
+등총론
+척주
+척추
+목뼈
+등뼈
+허리뼈
+엉치뼈
+꼬리뼈
+척추사이원반
+속질핵
+섬유테
+황색인대
+척주세움근
+가로돌기가시근
+뒤통수밑삼각
+흉부
+가슴
+가슴벽
+갈비뼈
+복장뼈
+갈비사이근
+갈비사이신경
+속가슴동맥
+가로막
+가로막신경
+가슴막
+가슴막안
+갈비가로막오목
+허파
+허파문
+허파구역
+기관
+기관지
+가슴세로칸
+위가슴세로칸
+심장막
+심장막굴
+심장
+우심방
+좌심실
+관상동맥
+관상정맥굴
+삼첨판
+승모판
+대동맥판
+폐동맥판
+대동맥활
+팔머리동맥
+가슴림프관
+홀정맥
+미주신경
+되돌이후두신경
+교감신경줄기
+식도
+배
+배벽
+앞가쪽배벽
+배곧은근
+배바깥빗근
+배속빗근
+배가로근
+배곧은근집
+백색선
+샅굴
+샅고랑인대
+정삭
+샅굴탈장
+배막
+배막안
+큰그물막
+작은그물막
+그물막주머니
+창자간막
+배내장
+위
+샘창자
+빈창자
+돌창자
+막창자
+막창자꼬리
+큰창자
+잘록창자
+곧창자
+작은창자
+간
+쓸개
+쓸개주머니
+쓸개길
+이자
+췌장
+비장
+지라
+복강동맥
+위창자간막동맥
+아래창자간막동맥
+간문맥
+문맥계정맥연결
+콩팥
+요관
+콩팥위샘
+뒤배벽
+큰허리근
+허리네모근
+허리신경얼기
+배대동맥
+아래대정맥
+골반
+볼기뼈
+엉덩뼈
+궁둥뼈
+두덩뼈
+엉치엉덩관절
+두덩결합
+골반바닥
+항문올림근
+골반가로막
+속엉덩동맥
+음부신경
+방광
+전립샘
+자궁
+난소
+자궁관
+샅
+항문삼각
+비뇨생식삼각
+궁둥항문오목
+샅막
+남성생식기
+여성생식기
+두경부
+머리
+목
+머리뼈
+뇌머리뼈
+얼굴머리뼈
+머리뼈우묵
+큰구멍
+타원구멍
+원형구멍
+목정맥구멍
+뇌막
+경막
+거미막
+연막
+경막정맥굴
+해면정맥굴
+얼굴
+얼굴신경
+삼차신경
+얼굴표정근
+귀밑샘
+관자부위
+관자우묵
+관자아래우묵
+날개입천장우묵
+씹기근육
+깨물근
+관자근
+안쪽날개근
+가쪽날개근
+위턱동맥
+중간뇌막동맥
+눈확
+눈확내용물
+바깥눈근육
+시각신경
+눈돌림신경
+도르래신경
+갓돌림신경
+눈동맥
+귀
+바깥귀
+가운데귀
+속귀
+고막
+귀속뼈
+코
+코안
+코곁굴
+구강
+입안
+혀
+입천장
+인두
+후두
+성대주름
+방패연골
+반지연골
+얕은목
+목근막
+목삼각
+앞목삼각
+뒷목삼각
+목동맥집
+목동맥삼각
+턱밑삼각
+목신경얼기
+혀밑신경
+더부신경
+혀인두신경
+뒤통수밑부위
+척추앞근육
+갑상샘

@@ -1,0 +1,469 @@
+# Margin word set · format v1
+# title: 생리학 Physiology
+# Based on the 2026-1 의학과 1학년 schedule: 생체막 운반, 막 전기생리, 근육, 호흡, 혈액, 심장·순환,
+# 소화, 신장·산염기, 내분비, 생식, 스포츠·환경·노화 생리, 체온조절.
+
+# --- shortcuts: ions and gases ---
+na+ = Na⁺
+k+ = K⁺
+ca2+ = Ca²⁺
+cl- = Cl⁻
+mg2+ = Mg²⁺
+hco3- = HCO₃⁻
+h+ = H⁺
+o2 = O₂
+co2 = CO₂
+po2 = PO₂
+pco2 = PCO₂
+pao2 = PaO₂
+paco2 = PaCO₂
+pao2a = PAO₂
+sao2 = SaO₂
+h2o = H₂O
+nka = Na⁺/K⁺-ATPase
+ncx = Na⁺/Ca²⁺ exchanger
+nkcc = Na⁺-K⁺-2Cl⁻ cotransporter
+sglt = SGLT
+glut = GLUT
+aqp = aquaporin
+
+# --- shortcuts: membranes and muscle ---
+rmp = resting membrane potential
+ap = action potential
+eqp = equilibrium potential
+vm = Vₘ
+ek = Eₖ
+ena = Eₙₐ
+ghk = Goldman–Hodgkin–Katz
+vgc = voltage-gated channel
+lgc = ligand-gated channel
+arp = absolute refractory period
+rrp = relative refractory period
+nmj = neuromuscular junction
+ach = acetylcholine
+ache = acetylcholinesterase
+sr = sarcoplasmic reticulum
+ttub = T-tubule
+dhpr = DHP receptor
+ryr = ryanodine receptor
+mlck = myosin light-chain kinase
+ec = excitation–contraction coupling
+smc = smooth muscle
+skm = skeletal muscle
+
+# --- shortcuts: respiration ---
+tv = tidal volume
+irv = inspiratory reserve volume
+erv = expiratory reserve volume
+resv = residual volume
+frc = FRC
+tlc = TLC
+vcap = vital capacity
+fev1 = FEV₁
+fvc = FVC
+va = alveolar ventilation
+vq = V/Q ratio
+ds = dead space
+odc = oxygen–hemoglobin dissociation curve
+hb = hemoglobin
+hbo2 = HbO₂
+bpg = 2,3-BPG
+rbc = RBC
+wbc = WBC
+plt = platelet
+vwf = vWF
+
+# --- shortcuts: heart and circulation ---
+co = cardiac output
+sv = stroke volume
+hr = heart rate
+edv = end-diastolic volume
+esv = end-systolic volume
+ef = ejection fraction
+tpr = total peripheral resistance
+bp = blood pressure
+sbp = systolic blood pressure
+dbp = diastolic blood pressure
+mabp = mean arterial pressure
+cvp = central venous pressure
+san = SA node
+avn = AV node
+ecg = ECG
+lv = left ventricle
+rv = right ventricle
+la = left atrium
+ra = right atrium
+fs = Frank–Starling
+baro = baroreceptor
+htn = hypertension
+
+# --- shortcuts: GI and renal ---
+gi = GI tract
+ens = enteric nervous system
+cck = CCK
+gip = GIP
+glp1 = GLP-1
+mmc = migrating motor complex
+les = lower esophageal sphincter
+gfr = GFR
+rbf = renal blood flow
+rpf = renal plasma flow
+ff = filtration fraction
+pct = proximal convoluted tubule
+dct = distal convoluted tubule
+tal = thick ascending limb
+cd = collecting duct
+loh = loop of Henle
+jga = juxtaglomerular apparatus
+tgf = tubuloglomerular feedback
+raas = RAAS
+ang2 = angiotensin II
+acei = ACE inhibitor
+aldo = aldosterone
+adh = ADH
+anp = ANP
+ecf = extracellular fluid
+icf = intracellular fluid
+tbw = total body water
+osm = osmolality
+ag = anion gap
+metacid = metabolic acidosis
+metalk = metabolic alkalosis
+respacid = respiratory acidosis
+respalk = respiratory alkalosis
+
+# --- shortcuts: endocrine and reproduction ---
+hpa = HPA axis
+crh = CRH
+acth = ACTH
+trh = TRH
+tsh = TSH
+t3 = T₃
+t4 = T₄
+gh = GH
+ghrh = GHRH
+igf1 = IGF-1
+prl = prolactin
+pth = PTH
+vitd3 = 1,25-(OH)₂D₃
+gnrh = GnRH
+fsh = FSH
+lh = LH
+hcg = hCG
+e2 = estradiol
+prog = progesterone
+testo = testosterone
+dht = DHT
+vo2max = VO₂max
+bmr = basal metabolic rate
+
+# --- words: English ---
+membrane transport
+simple diffusion
+facilitated diffusion
+primary active transport
+secondary active transport
+cotransport
+countertransport
+osmosis
+osmotic pressure
+oncotic pressure
+tonicity
+hemolysis
+membrane potential
+resting membrane potential
+equilibrium potential
+Nernst equation
+Goldman equation
+depolarization
+repolarization
+hyperpolarization
+action potential
+threshold
+refractory period
+conduction velocity
+saltatory conduction
+electrotonic
+excitation-contraction coupling
+sarcomere
+cross-bridge cycle
+length-tension relationship
+force-velocity relationship
+tetanus
+summation
+motor unit
+smooth muscle
+calmodulin
+latch state
+respiratory physiology
+compliance
+surface tension
+surfactant
+airway resistance
+alveolar ventilation
+dead space
+ventilation-perfusion
+diffusion capacity
+hypoxic vasoconstriction
+oxygen-hemoglobin dissociation curve
+Bohr effect
+Haldane effect
+chloride shift
+respiratory center
+central chemoreceptor
+peripheral chemoreceptor
+hematocrit
+hemostasis
+coagulation cascade
+fibrinolysis
+blood type
+cardiac cycle
+isovolumetric contraction
+isovolumetric relaxation
+pressure-volume loop
+preload
+afterload
+contractility
+cardiac output
+stroke volume
+Frank-Starling mechanism
+pacemaker potential
+funny current
+conduction system
+electrocardiogram
+arrhythmia
+ischemia
+hemodynamics
+Poiseuille
+laminar flow
+turbulent flow
+autoregulation
+local circulation
+microcirculation
+Starling forces
+edema
+baroreceptor reflex
+blood pressure regulation
+hypertension
+exercise physiology
+oxygen consumption
+gastrointestinal motility
+peristalsis
+segmentation
+gastric emptying
+gastric acid
+parietal cell
+pepsinogen
+gastrin
+secretin
+cholecystokinin
+exocrine pancreas
+bile secretion
+enterohepatic circulation
+absorption
+body fluid
+glomerular filtration
+tubular reabsorption
+tubular secretion
+clearance
+countercurrent multiplier
+urine concentration
+urine dilution
+water balance
+acid-base balance
+metabolic acidosis
+metabolic alkalosis
+respiratory acidosis
+respiratory alkalosis
+compensation
+anion gap
+endocrine system
+negative feedback
+hypothalamic-pituitary axis
+growth hormone
+thyroid hormone
+parathyroid hormone
+calcitriol
+adrenal cortex
+glucocorticoid
+mineralocorticoid
+adrenal medulla
+catecholamine
+endocrine pancreas
+insulin resistance
+diabetes mellitus
+male reproduction
+spermatogenesis
+female reproduction
+menstrual cycle
+ovulation
+pregnancy
+parturition
+lactation
+thermoregulation
+environmental physiology
+aging physiology
+motor physiology
+
+# --- words: 한국어 ---
+생체막운반
+단순확산
+촉진확산
+능동수송
+일차능동수송
+이차능동수송
+공동수송
+역수송
+삼투
+삼투압
+교질삼투압
+장성
+용혈
+막전위
+안정막전위
+평형전위
+네른스트식
+골드만식
+탈분극
+재분극
+과분극
+활동전위
+역치
+불응기
+절대불응기
+상대불응기
+전도속도
+도약전도
+흥분수축연관
+근육원섬유마디
+가로세관
+근소포체
+골격근수축
+내장근
+민무늬근
+운동단위
+강축
+가중
+호흡생리
+폐환기
+폐포환기
+폐혈류
+환기관류비
+사강
+폐활량
+기능적잔기량
+잔기량
+일회호흡량
+폐유순도
+표면활성제
+기도저항
+확산능
+저산소폐혈관수축
+산소해리곡선
+보어효과
+홀데인효과
+염소이동
+호흡중추
+중추화학수용기
+말초화학수용기
+혈액
+적혈구
+백혈구
+혈소판
+헤마토크릿
+지혈
+혈액응고
+섬유소용해
+혈액형
+심장주기
+등용적수축
+등용적이완
+압력용적고리
+전부하
+후부하
+수축력
+심박출량
+일회박출량
+박출률
+심박수
+프랭크-스탈링
+자율박동
+박동조율기전위
+전도계
+심전도
+부정맥
+허혈
+혈류역학
+국소순환조절
+자가조절
+미세순환
+부종
+혈압
+혈압조절
+압력수용기반사
+고혈압
+스포츠생리
+산소소모량
+위장관
+연동운동
+분절운동
+위배출
+위산
+벽세포
+가스트린
+세크레틴
+콜레시스토키닌
+외분비췌장
+담즙
+담낭
+장간순환
+흡수
+체액
+세포외액
+세포내액
+요형성
+사구체여과
+사구체여과율
+세관재흡수
+세관분비
+청소율
+역류증폭
+요농축
+요희석
+수분평형
+산염기평형
+대사성산증
+대사성알칼리증
+호흡성산증
+호흡성알칼리증
+보상
+음이온차
+내분비계
+음성되먹임
+시상하부-뇌하수체
+성장호르몬
+갑상샘호르몬
+부갑상샘호르몬
+비타민D
+부신피질호르몬
+당질코르티코이드
+무기질코르티코이드
+부신수질호르몬
+카테콜아민
+내분비췌장
+인슐린저항성
+당뇨병
+체질량조절
+에너지대사
+남성생식
+정자형성
+여성생식
+월경주기
+배란
+임신
+분만
+수유
+체온조절
+환경생리학
+노화생리학
+운동계생리
