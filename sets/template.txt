@@ -1,0 +1,27 @@
+# Margin word set · format v1
+# title: My set
+#
+# How to write this file (plain text, UTF-8, save as .txt):
+#   short = full text      a shortcut. Typing "short" then space or punctuation
+#                          turns it into "full text". No spaces in "short".
+#   any other line         a word or phrase for autocomplete (Tab accepts).
+#                          Korean, English and phrases all work.
+#   # ...                  a note. Ignored, except "# title:" which names the set.
+#   blank lines            ignored.
+#
+# Tips: use lowercase shortcuts that are not real words ("pt", not "at").
+# Shortcuts are case-sensitive, so "ap" expands but "AP" stays as you typed it.
+# Import it in Margin: Shortcuts tab → Word sets → Import .txt.
+# Importing a file with the same title again replaces the old copy.
+
+# --- shortcuts ---
+pt = patient
+dx = diagnosis
+ap = action potential
+na+ = Na⁺
+
+# --- autocomplete words ---
+acetylcholine
+action potential
+활동전위
+아세틸콜린

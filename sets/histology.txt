@@ -1,0 +1,608 @@
+# Margin word set · format v1
+# title: 조직학 Histology
+# Based on the 2026-1 의학과 1학년 schedule: 연구기법, 세포, 상피·샘·결합·지방조직, 연골·뼈, 근육·신경조직,
+# 혈액·조혈, 혈관, 심장, 호흡기, 소화관, 소화관부속샘, 비뇨기, 림프기관·면역, 내분비, 피부, 남녀생식기.
+
+# --- shortcuts ---
+hne = H&E
+pas = PAS
+em = electron microscope
+lm = light microscope
+tem = TEM
+sem = SEM
+ihc = immunohistochemistry
+rer = rough ER
+ser = smooth ER
+ga = Golgi apparatus
+mito = mitochondria
+cyto = cytoplasm
+nuc = nucleus
+nucl = nucleolus
+mtub = microtubule
+mfil = microfilament
+ifil = intermediate filament
+ecm = extracellular matrix
+gag = glycosaminoglycan
+pg = proteoglycan
+bm = basement membrane
+bl = basal lamina
+jc = junctional complex
+zo = zonula occludens
+za = zonula adherens
+gj = gap junction
+desmo = desmosome
+hemi = hemidesmosome
+epith = epithelium
+sse = simple squamous epithelium
+scue = simple cuboidal epithelium
+scoe = simple columnar epithelium
+pcce = pseudostratified ciliated columnar epithelium
+sqe = stratified squamous epithelium
+ksqe = keratinized stratified squamous epithelium
+nksqe = nonkeratinized stratified squamous epithelium
+uro = urothelium
+ct = connective tissue
+lct = loose connective tissue
+dict = dense irregular connective tissue
+drct = dense regular connective tissue
+adip = adipose tissue
+wat = white adipose tissue
+bat = brown adipose tissue
+fb = fibroblast
+mph = macrophage
+mast = mast cell
+plas = plasma cell
+hyal = hyaline cartilage
+elcart = elastic cartilage
+fibcart = fibrocartilage
+ob = osteoblast
+oc = osteoclast
+ocy = osteocyte
+hav = Haversian canal
+endoss = endochondral ossification
+intross = intramembranous ossification
+skm = skeletal muscle
+cdm = cardiac muscle
+smc = smooth muscle
+icd = intercalated disc
+nmj = neuromuscular junction
+cns = CNS
+pns = PNS
+olig = oligodendrocyte
+schw = Schwann cell
+astro = astrocyte
+rbc = RBC
+wbc = WBC
+neut = neutrophil
+eos = eosinophil
+baso = basophil
+lym = lymphocyte
+monoc = monocyte
+mk = megakaryocyte
+hsc = hematopoietic stem cell
+tunint = tunica intima
+tunmed = tunica media
+tunadv = tunica adventitia
+iel = internal elastic lamina
+lp = lamina propria
+mmuc = muscularis mucosae
+mext = muscularis externa
+submuc = submucosa
+gc = goblet cell
+pcell = Paneth cell
+parcell = parietal cell
+chc = chief cell
+eec = enteroendocrine cell
+pt1 = type I pneumocyte
+pt2 = type II pneumocyte
+pct = proximal convoluted tubule
+dct = distal convoluted tubule
+cd = collecting duct
+jga = juxtaglomerular apparatus
+malt = MALT
+galt = GALT
+balt = BALT
+ln = lymph node
+hev = high endothelial venule
+pals = PALS
+apc = antigen-presenting cell
+fdc = follicular dendritic cell
+stsp = stratum spinosum
+stb = stratum basale
+stg = stratum granulosum
+stc = stratum corneum
+smt = seminiferous tubule
+sert = Sertoli cell
+leyd = Leydig cell
+cl = corpus luteum
+
+# --- words: English ---
+histology
+hematoxylin
+eosin
+basophilic
+eosinophilic
+acidophilic
+metachromasia
+immunohistochemistry
+in situ hybridization
+autoradiography
+plasma membrane
+cytoskeleton
+rough endoplasmic reticulum
+smooth endoplasmic reticulum
+Golgi apparatus
+lysosome
+peroxisome
+proteasome
+mitochondria
+centriole
+heterochromatin
+euchromatin
+nucleolus
+nuclear envelope
+cell cycle
+mitosis
+meiosis
+apoptosis
+epithelium
+simple squamous
+simple cuboidal
+simple columnar
+pseudostratified
+stratified squamous
+transitional epithelium
+urothelium
+microvilli
+stereocilia
+cilia
+basal lamina
+basement membrane
+tight junction
+adherens junction
+desmosome
+hemidesmosome
+gap junction
+exocrine gland
+endocrine gland
+merocrine
+apocrine
+holocrine
+serous
+mucous
+myoepithelial cell
+connective tissue
+fibroblast
+collagen fiber
+reticular fiber
+elastic fiber
+ground substance
+proteoglycan
+glycosaminoglycan
+adipocyte
+unilocular
+multilocular
+hyaline cartilage
+elastic cartilage
+fibrocartilage
+chondrocyte
+perichondrium
+lacuna
+appositional growth
+interstitial growth
+compact bone
+spongy bone
+osteon
+Haversian canal
+Volkmann canal
+osteoblast
+osteocyte
+osteoclast
+endochondral ossification
+intramembranous ossification
+epiphyseal plate
+skeletal muscle
+cardiac muscle
+smooth muscle
+sarcolemma
+myofibril
+intercalated disc
+satellite cell
+neuron
+neuroglia
+astrocyte
+oligodendrocyte
+microglia
+ependymal cell
+Schwann cell
+myelin sheath
+node of Ranvier
+endoneurium
+perineurium
+epineurium
+erythrocyte
+neutrophil
+eosinophil
+basophil
+lymphocyte
+monocyte
+platelet
+hematopoiesis
+erythropoiesis
+granulopoiesis
+megakaryocyte
+bone marrow
+tunica intima
+tunica media
+tunica adventitia
+elastic artery
+muscular artery
+arteriole
+capillary
+continuous capillary
+fenestrated capillary
+sinusoid
+venule
+endocardium
+myocardium
+epicardium
+Purkinje fiber
+respiratory epithelium
+olfactory epithelium
+trachea
+bronchus
+bronchiole
+terminal bronchiole
+respiratory bronchiole
+alveolar duct
+alveolus
+pneumocyte
+club cell
+dust cell
+mucosa
+submucosa
+muscularis externa
+serosa
+adventitia
+lamina propria
+muscularis mucosae
+gastric gland
+parietal cell
+chief cell
+enteroendocrine cell
+Paneth cell
+goblet cell
+intestinal crypt
+villus
+Peyer patch
+Brunner gland
+salivary gland
+hepatocyte
+hepatic lobule
+portal triad
+space of Disse
+Kupffer cell
+bile canaliculus
+pancreatic acinus
+islet of Langerhans
+nephron
+renal corpuscle
+glomerulus
+podocyte
+mesangial cell
+macula densa
+juxtaglomerular cell
+proximal tubule
+distal tubule
+collecting duct
+ureter
+urinary bladder
+lymphoid organ
+lymph node
+thymus
+spleen
+tonsil
+white pulp
+red pulp
+germinal center
+high endothelial venule
+pituitary gland
+adenohypophysis
+neurohypophysis
+thyroid follicle
+parafollicular cell
+parathyroid gland
+adrenal cortex
+zona glomerulosa
+zona fasciculata
+zona reticularis
+adrenal medulla
+chromaffin cell
+pineal gland
+epidermis
+dermis
+hypodermis
+keratinocyte
+melanocyte
+Langerhans cell
+Merkel cell
+sweat gland
+sebaceous gland
+hair follicle
+testis
+seminiferous tubule
+Sertoli cell
+Leydig cell
+spermatogonium
+spermatocyte
+spermatid
+epididymis
+ductus deferens
+prostate
+seminal vesicle
+ovary
+ovarian follicle
+primordial follicle
+Graafian follicle
+corpus luteum
+oviduct
+uterus
+endometrium
+myometrium
+cervix
+vagina
+placenta
+mammary gland
+
+# --- words: 한국어 ---
+조직학
+연구기법
+광학현미경
+전자현미경
+헤마톡실린
+에오신
+호염기성
+호산성
+면역조직화학
+세포막
+세포골격
+세포질
+핵
+핵소체
+조면소포체
+활면소포체
+골지체
+리소좀
+퍼옥시좀
+미토콘드리아
+중심소체
+세포분열
+세포주기
+유사분열
+감수분열
+세포자멸사
+상피조직
+단층편평상피
+단층입방상피
+단층원주상피
+거짓중층원주상피
+중층편평상피
+이행상피
+요로상피
+미세융모
+섬모
+부동섬모
+기저막
+바닥판
+밀착연접
+부착연접
+데스모솜
+반데스모솜
+틈새이음
+샘조직
+외분비샘
+내분비샘
+부분분비
+전분비
+장액샘
+점액샘
+근상피세포
+결합조직
+섬유모세포
+아교섬유
+그물섬유
+탄력섬유
+바탕질
+프로테오글리칸
+글리코사미노글리칸
+대식세포
+비만세포
+형질세포
+지방조직
+백색지방조직
+갈색지방조직
+지방세포
+연골
+유리연골
+탄력연골
+섬유연골
+연골세포
+연골막
+연골세포방
+뼈
+치밀뼈
+해면뼈
+뼈단위
+하버스관
+폴크만관
+뼈모세포
+뼈세포
+뼈파괴세포
+연골속뼈발생
+막속뼈발생
+뼈끝판
+근육조직
+골격근
+심장근
+민무늬근
+근섬유막
+근육원섬유
+사이원반
+위성세포
+신경조직
+신경세포
+신경아교세포
+별아교세포
+희소돌기아교세포
+미세아교세포
+뇌실막세포
+슈반세포
+말이집
+랑비에결절
+신경내막
+신경다발막
+신경바깥막
+혈액
+적혈구
+호중구
+호산구
+호염기구
+림프구
+단핵구
+혈소판
+조혈조직
+조혈
+적혈구생성
+거핵세포
+골수
+혈관조직
+내막
+중간막
+바깥막
+탄력동맥
+근육동맥
+세동맥
+모세혈관
+연속모세혈관
+창문모세혈관
+굴모세혈관
+세정맥
+심장조직
+심내막
+심근층
+심외막
+푸르키네섬유
+호흡기계조직
+호흡상피
+후각상피
+기관
+기관지
+세기관지
+종말세기관지
+호흡세기관지
+허파꽈리관
+허파꽈리
+폐포세포
+곤봉세포
+먼지세포
+소화관조직
+점막
+점막하조직
+근육층
+장막
+고유판
+점막근층
+위샘
+벽세포
+으뜸세포
+장내분비세포
+파네트세포
+술잔세포
+장샘
+융모
+파이어판
+브루너샘
+소화관부속샘
+침샘
+간세포
+간소엽
+문맥삼조
+디세강
+쿠퍼세포
+쓸개세관
+췌장꽈리
+랑게르한스섬
+비뇨기계조직
+콩팥단위
+신소체
+토리
+발세포
+메산지움세포
+치밀반
+토리곁세포
+근위세관
+원위세관
+집합관
+요관
+방광
+림프기관
+면역조직
+림프절
+가슴샘
+지라
+편도
+백색속질
+적색속질
+배중심
+높은내피세정맥
+내분비계조직
+뇌하수체
+샘뇌하수체
+신경뇌하수체
+갑상샘여포
+여포곁세포
+부갑상샘
+부신피질
+토리층
+다발층
+그물층
+부신수질
+크롬친화세포
+솔방울샘
+피부
+표피
+진피
+피하조직
+각질형성세포
+멜라닌세포
+랑게르한스세포
+메르켈세포
+땀샘
+피지샘
+모낭
+남성생식기
+고환
+세정관
+세르톨리세포
+라이디히세포
+정조세포
+정모세포
+정자세포
+부고환
+정관
+전립샘
+정낭
+여성생식기
+난소
+난포
+원시난포
+성숙난포
+황체
+자궁관
+자궁
+자궁내막
+자궁근층
+자궁목
+질
+태반
+젖샘
