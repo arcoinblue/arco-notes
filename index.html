@@ -181,7 +181,7 @@ body.rec #recBtn{color:var(--acc)}body.rec .rdot{background:var(--acc);border-co
   <div class="grp" id="swatches" role="group" aria-label="Colour"></div>
   <input type="range" id="width" min="1" max="30" step="1" title="Width" aria-label="Width">
   <button class="tb" id="lookupBtn" data-keep title="Look up selected word (L)">Look up <kbd>L</kbd></button>
-  <button class="tb" id="recBtn" data-keep title="Record the lecture and transcribe it live (R)"><span class="rdot"></span><span id="recLbl">Rec</span> <kbd>R</kbd></button>
+  <button class="tb" id="recBtn" data-keep title="Start a lecture: log slides and record audio (R)"><span class="rdot"></span><span id="recLbl">Rec</span></button>
   <span class="sp"></span>
   <button class="tb" id="zout" title="Zoom out" aria-label="Zoom out">−</button>
   <span id="pgno"></span><button class="tb hide" id="bmCur" aria-pressed="false" aria-label="Bookmark this page"><svg viewBox="0 0 12 16" width="11" height="15"><path d="M1 1h10v14l-5-4-5 4z"/></svg></button>
@@ -200,7 +200,7 @@ body.rec #recBtn{color:var(--acc)}body.rec .rdot{background:var(--acc);border-co
         <h1>Drop a lecture PDF here</h1>
         <p>Click anywhere on a page to pin a note. Save, and your notes travel inside the PDF. Open it here again and they come back in place.</p>
         <div class="row"><button class="btn primary" id="open2">Open PDF</button><button class="btn" id="openFolder2">Open a folder</button><button class="btn" id="sample">Try a sample</button></div>
-        <div class="keys"><b>N</b><span>Click to place a note, Enter to save it</span><b>P / H</b><span>Pen and highlighter (Shift draws straight)</span><b>E / V</b><span>Eraser, select text</span><b>L</b><span>Look up the selected word</span><b>B</b><span>Bookmark the current page</span><b>⌘F</b><span>Find words in the PDF, across open tabs</span><b>R</b><span>Record the lecture with a live Korean transcript</span><b>\</b><span>Hide or show the side panel</span><b>⌘Z / ⌘S</b><span>Undo, save PDF</span></div>
+        <div class="keys"><b>N</b><span>Click to place a note, Enter to save it</span><b>P / H</b><span>Pen and highlighter (Shift draws straight)</span><b>E / V</b><span>Eraser, select text</span><b>L</b><span>Look up the selected word</span><b>B</b><span>Bookmark the current page</span><b>⌘F</b><span>Find words in the PDF, across open tabs</span><b>R</b><span>Start a lecture: log slides, record, transcribe after</span><b>\</b><span>Hide or show the side panel</span><b>⌘Z / ⌘S</b><span>Undo, save PDF</span></div>
       </div>
     </div>
   </section>
@@ -225,13 +225,18 @@ body.rec #recBtn{color:var(--acc)}body.rec .rdot{background:var(--acc);border-co
       <div class="links" id="links"></div>
     </div>
     <div class="tab" id="t-tx">
-      <div class="row" style="margin-top:0"><button class="btn" id="recBtn2">Start recording</button><span class="sp"></span><button class="btn" id="txCopy">Copy</button><button class="btn" id="txSave">Save .txt</button></div>
+      <div class="row" style="margin-top:0"><button class="btn" id="recBtn2">Start lecture</button><span class="sp"></span><span class="small">R</span></div>
       <p class="txst" id="txSt"></p>
-      <audio id="txAudio" controls class="hide" preload="metadata"></audio>
-      <div class="row hide" id="txAudioRow"><button class="btn" id="txSaveAudio">Save audio</button><button class="btn" id="txAttach">Attach audio file</button></div>
-      <input type="file" id="txFile" accept="audio/*,.webm,.m4a,.mp3,.wav,.ogg" hidden>
+      <div id="txAudioBox" class="hide">
+        <audio id="txAudio" controls class="hide" preload="metadata"></audio>
+        <div class="row"><button class="btn" id="txAdd">Add audio file</button><button class="btn primary" id="txGo">Transcribe</button><button class="btn" id="txStop">Stop</button><button class="btn" id="txSaveAudio">Save audio</button></div>
+        <div class="row small hide" id="txOffRow"><label for="txOff">Recorder started</label><input class="in" id="txOff" type="number" step="1" style="width:80px;height:30px"><span>s after R</span></div>
+        <p class="small" id="txJob" aria-live="polite"></p>
+      </div>
+      <input type="file" id="txFile" accept="audio/*,.webm,.m4a,.mp3,.wav,.ogg,.aac" hidden>
+      <input type="file" id="txImpFile" accept=".srt,.vtt,.txt,text/plain" hidden>
       <div id="txList"></div>
-      <div class="txp" id="txPart"></div>
+      <div class="row"><button class="btn" id="txCopy">Copy</button><button class="btn" id="txSave">Save .txt</button><span class="sp"></span><button class="btn" id="txImport" title="Import .srt, .vtt or a CLOVA Note .txt">Import transcript</button></div>
     </div>
     <div class="tab" id="t-abbr">
       <label class="ck"><input type="checkbox" id="optExpand"> Expand shortcuts as I type</label>
@@ -355,7 +360,6 @@ function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clea
 let dlApi=null,sample=null;
 if(window.claude&&claude.use){
   claude.use('downloads').then(x=>dlApi=x).catch(()=>{});
-  claude.use('dictation').then(x=>{if(x)initDictation(x)}).catch(()=>{});
   claude.use('sample').then(x=>{sample=x;if(x){$('#askDef').classList.remove('hide');$('#genBox').classList.remove('hide')}}).catch(()=>{});
 }
 
@@ -549,7 +553,7 @@ function updPg(){
   if(!pdf){$('#pgno').textContent='';$('#bmCur').classList.add('hide');return}
   const mid=view.getBoundingClientRect().top+view.clientHeight/3;let c=0;
   pageEls.forEach((d,i)=>{if(d.getBoundingClientRect().top<=mid)c=i});
-  if(c!==curPage){curPage=c;$$('.ph').forEach(h=>h.classList.toggle('cur',+h.dataset.p===c))}
+  if(c!==curPage){curPage=c;logPage(c);$$('.ph').forEach(h=>h.classList.toggle('cur',+h.dataset.p===c))}
   $('#pgno').textContent=`${c+1} / ${pdf.numPages} · ${Math.round(scale*100)}%`;
   const b=$('#bmCur');b.classList.remove('hide');b.setAttribute('aria-pressed',isBm(c));b.title=(isBm(c)?'Remove bookmark from':'Bookmark')+` page ${c+1} (B)`;
 }
@@ -780,7 +784,7 @@ document.addEventListener('keydown',e=>{
   if(e.key==='\\'){setPanel(S.panel===false);return}
   if(/^[1-4]$/.test(k)){const b=$$('#swatches .sw')[+k-1];if(b)b.click()}
 });
-window.addEventListener('beforeunload',e=>{stash();if(tabs.some(T=>T.dirty)||REC.on||tabs.some(T=>(T.audio||[]).some(a=>a&&!a.saved))){e.preventDefault();e.returnValue=''}});
+window.addEventListener('beforeunload',e=>{stash();if(tabs.some(T=>T.dirty)||REC.on||ASR.job||tabs.some(T=>(T.audio||[]).some(a=>a&&!a.saved))){e.preventDefault();e.returnValue=''}});
 
 /* ---------- save ---------- */
 const rgb=h=>[1,3,5].map(k=>parseInt(h.slice(k,k+2),16)/255);
@@ -815,116 +819,186 @@ async function save(){
   for(const a of (T.audio||[]))if(a&&!a.saved)await saveAudio(T,a);
 }
 
-/* ---------- lecture recording + live transcript ----------
-   Text comes from Claude's dictation when the page runs inside Claude, otherwise from the browser's own
-   speech recognition (Chrome, Edge). Audio is recorded alongside when the browser allows the microphone.
-   Lines are stamped with the time since the recording started and the slide on screen.
-   The transcript is saved inside the PDF with the notes; the audio is saved as its own file. */
-const REC={on:false,T:null,r:-1,t0:0,eng:null,dict:null,sr:null,mr:null,chunks:[],timer:0,part:'',lang:'ko'};
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-function initDictation(d){REC.dict=d;
-  d.onPartial(({text})=>{if(REC.on&&REC.eng==='dict')setPart(text)});
-  d.onFinal(({text})=>{if(REC.T)addLine(text)});
-  d.onState(({state,reason})=>{if(state==='idle'&&REC.on&&REC.eng==='dict'){
-    const msg={viewer_stopped:'',stopped:'',hidden:'Transcription paused because the page was hidden. Press R to continue.',time_limit:'Transcription stops after 60 minutes. Press R to continue.',not_granted:'Microphone not allowed for this page.',unavailable:'Korean transcription is not available here.',rate_limited:'Transcription is busy, try again shortly.'}[reason];
-    stopRec(msg===undefined?'Transcription stopped ('+reason+').':msg)}});
-}
+/* ---------- lecture recording + transcription ----------
+   R starts a lecture: Margin logs which slide is on screen and when, and records audio where the browser lets the
+   page use the microphone (not inside Claude: record with Voice Memos or a phone, then add the file).
+   Afterwards Whisper large-v3-turbo transcribes the audio in this browser, in Korean; each line goes under the slide
+   that was on screen at that moment. The transcript is saved inside the PDF; audio is saved as its own file. */
+const ASR={model:window.MARGIN_ASR_MODEL||'onnx-community/whisper-large-v3-turbo',lib:window.MARGIN_ASR_LIB||'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1',
+  ok:null,w:null,ready:false,job:null,files:{}};
+const REC={on:false,T:null,r:-1,t0:0,mr:null,chunks:[],timer:0,noAudio:false};
 const txGet=T=>(T===curTab?data:T.data).tx||{recs:[],segs:[]};
 const txOf=T=>{const D=T===curTab?data:T.data;return D.tx||(D.tx={recs:[],segs:[]})};
 const mmss=ms=>{const s=Math.max(0,Math.round(ms/1000)),h=Math.floor(s/3600),m=Math.floor(s/60)%60,x=String(s%60).padStart(2,'0');return h?`${h}:${String(m).padStart(2,'0')}:${x}`:`${m}:${x}`};
 function txChanged(T){if(T===curTab){setDirty(true);scheduleDraft();renderTx()}else{T.dirty=true;renderTabs()}}
-function setPart(t){REC.part=t||'';$('#txPart').textContent=REC.part}
-function addLine(text){
-  const T=REC.T,tx=txOf(T);text=String(text||'');if(!text.trim())return;
-  const page=T===curTab?curPage:(T.curPage||0),t=Date.now()-REC.t0,last=tx.segs[tx.segs.length-1];
-  /* phrases on the same slide within a few seconds join one line */
-  if(last&&last.r===REC.r&&last.page===page&&t-last.e<4000&&last.text.length<220){last.text+=(/^\s/.test(text)?'':' ')+text.trimEnd();last.e=t}
-  else tx.segs.push({r:REC.r,t,e:t,page,text:text.trim()});
-  setPart('');txChanged(T);
-  const box=$('#t-tx');if(box.classList.contains('on'))box.scrollTop=box.scrollHeight;
-}
-function startSR(){
-  const r=new SR();r.lang='ko-KR';r.continuous=true;r.interimResults=true;REC.sr=r;
-  r.onresult=e=>{let part='';for(let i=e.resultIndex;i<e.results.length;i++){const x=e.results[i];if(x.isFinal)addLine(x[0].transcript);else part+=x[0].transcript}setPart(part)};
-  r.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){REC.srDead=true;stopRec('Microphone not allowed for this page.')}};
-  r.onend=()=>{if(REC.on&&REC.sr===r&&!REC.srDead)setTimeout(()=>{if(REC.on&&REC.sr===r)try{r.start()}catch(e){}},250)};
-  try{r.start();return true}catch(e){return false}
-}
+/* slide on screen at audio time t (ms) of recording rc */
+function pageAt(rc,t){const L=rc&&rc.log;if(!L||!L.length)return -1;const x=t+(rc.off||0);let p=L[0][1];for(const[ms,pg]of L){if(ms<=x)p=pg;else break}return p}
+function reassign(T,r){const tx=txOf(T),rc=tx.recs[r];tx.segs.forEach(s=>{if(s.r===r)s.page=pageAt(rc,s.t)})}
+function logPage(i){if(REC.on&&REC.T===curTab){const rc=txOf(curTab).recs[REC.r],L=rc.log;if(L[L.length-1][1]!==i)L.push([Date.now()-REC.t0,i])}}
 function startAudio(){
-  if(!navigator.mediaDevices||!window.MediaRecorder)return;
+  if(!navigator.mediaDevices||!window.MediaRecorder){REC.noAudio=true;return}
   navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:true}}).then(st=>{
     if(!REC.on){st.getTracks().forEach(t=>t.stop());return}
     const mime=['audio/webm;codecs=opus','audio/mp4','audio/webm'].find(m=>MediaRecorder.isTypeSupported(m))||'';
-    const mr=new MediaRecorder(st,mime?{mimeType:mime,audioBitsPerSecond:32000}:{});REC.mr=mr;REC.chunks=[];const T=REC.T,r=REC.r,off=Date.now()-REC.t0;
+    const mr=new MediaRecorder(st,mime?{mimeType:mime,audioBitsPerSecond:48000}:{});REC.mr=mr;REC.chunks=[];const T=REC.T,r=REC.r,off=Date.now()-REC.t0;
     mr.ondataavailable=e=>{if(e.data&&e.data.size)REC.chunks.push(e.data)};
     mr.onstop=()=>{st.getTracks().forEach(t=>t.stop());const blob=new Blob(REC.chunks,{type:mr.mimeType||'audio/webm'});if(!blob.size)return;
-      T.audio=T.audio||[];T.audio[r]={blob,url:URL.createObjectURL(blob),off,saved:false,ext:/mp4/.test(blob.type)?'m4a':'webm'};
-      if(T===curTab)renderTx();toast('Recording kept. It is saved as an audio file when you save the PDF.')};
-    mr.start(5000);txOf(T).recs[r].audio=true;
+      setAudio(T,r,blob,/mp4/.test(blob.type)?'m4a':'webm',false);const rc=txOf(T).recs[r];rc.off=off;rc.audio='own';txChanged(T)};
+    mr.start(5000);REC.noAudio=false;if(REC.T===curTab)renderTx();
   }).catch(()=>{REC.noAudio=true;if(REC.T===curTab)renderTx()});
 }
+function setAudio(T,r,blob,ext,saved){T.audio=T.audio||[];const o=T.audio[r];if(o&&o.url)URL.revokeObjectURL(o.url);T.audio[r]={blob,url:URL.createObjectURL(blob),saved,ext}}
 function toggleRec(){REC.on?stopRec():startRec()}
 function startRec(){
-  if(!pdf||!curTab)return toast('Open a lecture PDF first');
-  const useDict=!!REC.dict,useSR=!useDict&&!!SR;
-  if(!useDict&&!useSR)return toast('Live transcription needs Chrome or Edge, or Margin opened inside Claude');
-  REC.T=curTab;REC.srDead=false;REC.noAudio=false;
-  if(useDict){REC.eng='dict';REC.dict.start({language:REC.lang}).catch(e=>{const c=e&&e.code;if(REC.on&&REC.eng==='dict'&&REC.T&&c!=='stopped')stopRec(c==='not_granted'?'Microphone not allowed for this page.':c==='unavailable'?'Korean transcription is not available here.':'Could not start transcription ('+(c||'error')+').')})}
-  else{REC.eng='sr';if(!startSR())return toast('Could not start speech recognition')}
-  const tx=txOf(curTab);REC.r=tx.recs.length;REC.t0=Date.now();tx.recs.push({at:REC.t0,dur:0,eng:REC.eng});REC.on=true;
-  startAudio();
-  document.body.classList.add('rec');
-  clearInterval(REC.timer);REC.timer=setInterval(tickRec,1000);tickRec();showTab('tx');setPanel(true);renderTx();
+  if(!pdf||!curTab)return toast('Open the lecture PDF first');
+  if(ASR.job)return toast('Wait for the transcription to finish');
+  const tx=txOf(curTab);REC.T=curTab;REC.r=tx.recs.length;REC.t0=Date.now();REC.noAudio=false;
+  tx.recs.push({at:REC.t0,dur:0,log:[[0,curPage]],off:0});REC.on=true;startAudio();
+  document.body.classList.add('rec');clearInterval(REC.timer);REC.timer=setInterval(tickRec,1000);tickRec();showTab('tx');renderTx();
 }
-function tickRec(){const t=Date.now()-REC.t0;$('#recLbl').textContent=REC.on?mmss(t):'Rec';if(REC.on&&REC.T){const rc=txOf(REC.T).recs[REC.r];if(rc)rc.dur=t}}
-function stopRec(msg){
-  if(!REC.on)return;REC.on=false;clearInterval(REC.timer);
-  const T=REC.T;tickRec();
-  if(REC.eng==='dict'&&REC.dict&&REC.dict.active())REC.dict.stop().catch(()=>{}).then(()=>{REC.T=null});else{setTimeout(()=>{if(!REC.on)REC.T=null},1500)}
-  if(REC.sr){const r=REC.sr;REC.sr=null;try{r.stop()}catch(e){}}
+function tickRec(){const t=Date.now()-REC.t0;$('#recLbl').textContent=REC.on?mmss(t):'Rec';if(REC.on&&REC.T){const rc=txOf(REC.T).recs[REC.r];if(rc)rc.dur=t;if(REC.T===curTab&&$('#t-tx').classList.contains('on'))$('#txSt').textContent=recStatus()}}
+function stopRec(){
+  if(!REC.on)return;tickRec();REC.on=false;clearInterval(REC.timer);const T=REC.T;
   if(REC.mr&&REC.mr.state!=='inactive')REC.mr.stop();REC.mr=null;
-  if(REC.part)addLine(REC.part);setPart('');
-  document.body.classList.remove('rec');$('#recLbl').textContent='Rec';
-  if(T)txChanged(T);renderTx();if(msg)toast(msg);
+  document.body.classList.remove('rec');$('#recLbl').textContent='Rec';txChanged(T);
+  toast(REC.noAudio?'Slide times saved. Now add the audio file from your recorder.':'Recording saved. Press Transcribe when you are ready.');
 }
-function txText(T){const tx=txOf(T);let out='',lp=-1,lr=-1;
-  tx.segs.forEach(s=>{if(s.r!==lr){lr=s.r;const rc=tx.recs[s.r];out+=`\n## Recording ${s.r+1}${rc?' · '+new Date(rc.at).toLocaleString():''}\n`;lp=-1}
-    if(s.page!==lp){lp=s.page;out+=`\n[Slide ${s.page+1}]\n`}out+=`(${mmss(s.t)}) ${s.text}\n`});
+function recStatus(){const n=txGet(REC.T).recs[REC.r].log.length-1;return `Recording · ${mmss(Date.now()-REC.t0)} · ${n?n+' slide change'+(n>1?'s':''):'no slide changes yet'}`+
+  (REC.noAudio?'. This page cannot use the microphone here, so record the audio with Voice Memos or your phone, then add the file.':'')}
+
+/* --- whisper in a worker --- */
+function asrCheck(){if(ASR.ok!==null)return Promise.resolve(ASR.ok);
+  const c=new AbortController();setTimeout(()=>c.abort(),7000);
+  return fetch(`https://huggingface.co/${ASR.model}/resolve/main/config.json`,{signal:c.signal}).then(r=>ASR.ok=r.ok).catch(()=>ASR.ok=false).then(v=>{renderTx();return v})}
+const WORKER=`let p=null;
+self.onmessage=async e=>{const m=e.data;try{
+ if(m.type==='load'){const T=await import(m.lib);T.env.allowLocalModels=false;
+  let gpu=false;try{gpu=!!(navigator.gpu&&await navigator.gpu.requestAdapter())}catch(x){}
+  const o=gpu?{device:'webgpu',dtype:{encoder_model:'fp16',decoder_model_merged:'q4'}}:{device:'wasm',dtype:'q8'};
+  p=await T.pipeline('automatic-speech-recognition',m.model,{...o,progress_callback:x=>self.postMessage({type:'dl',x})});
+  self.postMessage({type:'ready',gpu})}
+ if(m.type==='run'){const out=await p(m.audio,{language:'korean',task:'transcribe',return_timestamps:true,chunk_length_s:30});
+  self.postMessage({type:'out',id:m.id,text:out.text||'',chunks:out.chunks||null})}
+}catch(err){self.postMessage({type:'err',msg:String(err&&err.message||err)})}};`;
+function asrWorker(){
+  if(ASR.w)return Promise.resolve(ASR.w);
+  return new Promise((res,rej)=>{const w=new Worker(URL.createObjectURL(new Blob([WORKER],{type:'text/javascript'})),{type:'module'});
+    w.onmessage=e=>{const m=e.data;
+      if(m.type==='dl'){const x=m.x;if(x.status==='progress'&&x.total){ASR.files[x.file]=[x.loaded,x.total];const a=Object.values(ASR.files),l=a.reduce((s,v)=>s+v[0],0),t=a.reduce((s,v)=>s+v[1],0);
+        jobMsg(`Downloading the speech model (once): ${Math.round(l/1048576)} / ${Math.round(t/1048576)} MB`)}}
+      else if(m.type==='ready'){ASR.w=w;ASR.gpu=m.gpu;w.onmessage=null;res(w)}
+      else if(m.type==='err'){w.terminate();rej(new Error(m.msg))}};
+    w.onerror=e=>{w.terminate();rej(new Error(e.message||'Worker failed'))};
+    w.postMessage({type:'load',lib:ASR.lib,model:ASR.model})});
+}
+function asrRun(w,audio){return new Promise((res,rej)=>{const id=Math.random();w.onmessage=e=>{const m=e.data;if(m.type==='out'&&m.id===id)res(m);else if(m.type==='err')rej(new Error(m.msg))};w.postMessage({type:'run',id,audio},[audio.buffer])})}
+async function decode16k(blob){const buf=await blob.arrayBuffer();const ctx=new OfflineAudioContext(1,16000,16000);const ab=await ctx.decodeAudioData(buf);
+  const n=ab.length,out=new Float32Array(n);for(let c=0;c<ab.numberOfChannels;c++){const d=ab.getChannelData(c);for(let i=0;i<n;i++)out[i]+=d[i]/ab.numberOfChannels}return out}
+/* ~28 s windows, cut at the quietest 0.1 s between 20 and 29.5 s */
+function windows(a){const F=1600,nf=Math.ceil(a.length/F),rms=new Float32Array(nf);
+  for(let f=0;f<nf;f++){let s=0;const e=Math.min(a.length,(f+1)*F);for(let i=f*F;i<e;i++)s+=a[i]*a[i];rms[f]=Math.sqrt(s/Math.max(1,e-f*F))}
+  const W=[];let s=0;while(s<nf){if(nf-s<=295){W.push([s,nf]);break}let b=s+200,best=Infinity,cut=s+280;for(let f=s+200;f<s+295;f++)if(rms[f]<best){best=rms[f];cut=f}
+    W.push([s,cut]);s=cut}
+  return W.map(([x,y])=>{let m=0;for(let f=x;f<y;f++)m+=rms[f];return{a:x*F,b:Math.min(a.length,y*F),quiet:m/(y-x)<.004}})}
+/* Whisper sometimes loops on one word or phrase: keep a single copy */
+const unloop=t=>{let p;do{p=t;t=t.replace(/(\S+(?:\s+\S+){0,4}?)(?:[\s,.]+\1){2,}/g,'$1')}while(t!==p);return t};
+const HALLU=/^(시청해\s?주셔서 감사합니다|구독과 좋아요|MBC 뉴스|자막 제공)/;
+function jobMsg(t){ASR.msg=t;const e=$('#txJob');if(e)e.textContent=t}
+async function transcribe(r){
+  const T=curTab,A=(T.audio||[])[r];if(!A||ASR.job)return;
+  if(!(await asrCheck()))return renderTx();
+  const job=ASR.job={T,r,cancel:false};renderTx();
+  try{
+    jobMsg('Reading the audio…');const a=await decode16k(A.blob);const W=windows(a),dur=a.length/16;
+    jobMsg(ASR.w?'Starting…':'Loading the speech model…');const w=await asrWorker();
+    const tx=txOf(T),rc=tx.recs[r];rc.dur=rc.dur||dur;tx.segs=tx.segs.filter(s=>s.r!==r);const segs=[];
+    const t0=performance.now();let doneMs=0;
+    for(let k=0;k<W.length;k++){if(job.cancel)throw new Error('cancelled');const win=W[k];
+      if(!win.quiet){const out=await asrRun(w,a.slice(win.a,win.b));const base=win.a/16;
+        (out.chunks||[{text:out.text,timestamp:[0,(win.b-win.a)/16000]}]).forEach(c=>{const text=unloop((c.text||'').trim());if(!text||HALLU.test(text))return;
+          const t=Math.round(base+(c.timestamp[0]||0)*1000),e=Math.round(base+((c.timestamp[1]??c.timestamp[0])||0)*1000),page=pageAt(rc,t),last=segs[segs.length-1];
+          if(last&&last.text===text&&t-last.e<8000)return; /* drop repeat loops */
+          if(last&&last.page===page&&t-last.e<1500&&last.text.length<200){last.text+=' '+text;last.e=e}else segs.push({r,t,e,page,text})})}
+      doneMs=win.b/16;const el=(performance.now()-t0)/1000,left=el/doneMs*(dur-doneMs);
+      tx.segs=tx.segs.filter(s=>s.r!==r).concat(segs);if(T===curTab)renderTxList();
+      jobMsg(`Transcribing ${Math.round(doneMs/dur*100)}%`+(k>0?` · about ${Math.max(1,Math.round(left/60))} min left`:'')+(ASR.gpu?'':' (no GPU here, this is slow)'))}
+    tx.segs.sort((x,y)=>x.r-y.r||x.t-y.t);ASR.job=null;txChanged(T);toast('Transcript ready');
+  }catch(e){ASR.job=null;if(e.message!=='cancelled'){console.error(e);toast('Transcription failed: '+e.message.slice(0,80))}else toast('Transcription stopped');renderTx()}
+}
+
+/* --- import a transcript made elsewhere (.srt, .vtt, CLOVA Note .txt, lines starting with a time) --- */
+function parseTranscript(txt){const out=[],ts=s=>{const p=s.replace(',','.').split(':').map(Number);return Math.round((p.length===3?p[0]*3600+p[1]*60+p[2]:p[0]*60+p[1])*1000)};
+  const re=/((?:\d{1,2}:)?\d{1,2}:\d{2}(?:[.,]\d{1,3})?)/;let cur=null;
+  txt.replace(/\r/g,'').split('\n').forEach(line=>{const L=line.trim();if(!L||/^WEBVTT/.test(L)||/^\d+$/.test(L))return;
+    const arrow=L.match(/^((?:\d{1,2}:)?\d{1,2}:\d{2}(?:[.,]\d{1,3})?)\s*-->\s*((?:\d{1,2}:)?\d{1,2}:\d{2}(?:[.,]\d{1,3})?)/);
+    if(arrow){cur={t:ts(arrow[1]),e:ts(arrow[2]),text:''};out.push(cur);return}
+    const lead=L.match(/^[\[(]?((?:\d{1,2}:)?\d{1,2}:\d{2}(?:[.,]\d{1,3})?)[\])]?\s*(.*)$/)||L.match(/^(?:참석자|화자|speaker)\s*\d*\s+((?:\d{1,2}:)?\d{1,2}:\d{2})\s*(.*)$/i);
+    if(lead){cur={t:ts(lead[1]),e:ts(lead[1]),text:lead[2]||''};out.push(cur);return}
+    if(cur)cur.text+=(cur.text?' ':'')+L});
+  return out.filter(s=>s.text.trim())}
+function targetRec(){const tx=txOf(curTab);for(let r=tx.recs.length-1;r>=0;r--){if(!(curTab.audio||[])[r]&&!tx.segs.some(s=>s.r===r))return r}
+  tx.recs.push({at:Date.now(),dur:0,log:[],off:0});return tx.recs.length-1}
+
+function txText(T){const tx=txGet(T);let out='',lp=-2,lr=-1;
+  tx.segs.forEach(s=>{if(s.r!==lr){lr=s.r;const rc=tx.recs[s.r];out+=`\n## Recording ${s.r+1}${rc?' · '+new Date(rc.at).toLocaleString():''}\n`;lp=-2}
+    if(s.page!==lp){lp=s.page;out+=s.page>=0?`\n[Slide ${s.page+1}]\n`:'\n'}out+=`(${mmss(s.t)}) ${s.text}\n`});
   return `# ${T.fileName} · transcript\n`+out}
-function renderTx(){
-  const T=curTab,list=$('#txList');if(!list)return;
-  $('#recBtn2').textContent=REC.on?'Stop recording':'Start recording';
-  const segs=T&&T.pdf?txGet(T).segs:[];
-  let st='';if(REC.on&&REC.T===T)st=`Listening in Korean · ${REC.eng==='dict'?'Claude dictation':'browser speech recognition'}${REC.noAudio?' · audio could not be recorded here, text only':''}`;
-  else if(REC.on)st=`Recording in ${REC.T.fileName}`;
-  else if(!segs.length)st=T&&T.pdf?'Press R or Start recording during a lecture. Lines are stamped with the slide you are on, and are saved inside the PDF with your notes.':'Open a lecture PDF to record.';
-  $('#txSt').textContent=st;
-  const A=T&&(T.audio||[]),has=A&&A.some(Boolean),aud=$('#txAudio');
-  $('#txAudioRow').classList.toggle('hide',!(T&&segs.length&&!REC.on));$('#txSaveAudio').classList.toggle('hide',!has);
-  if(!has){aud.classList.add('hide')}else aud.classList.remove('hide');
-  let h='',lp=-1,lr=-1;const multi=T&&txGet(T).recs.length>1;
-  segs.forEach((s,k)=>{if(s.r!==lr){lr=s.r;lp=-1;if(multi){const rc=txGet(T).recs[s.r];h+=`<div class="ph">Recording ${s.r+1}${rc?' · '+esc(new Date(rc.at).toLocaleDateString())+' '+esc(new Date(rc.at).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})):''}</div>`}}
-    if(s.page!==lp){lp=s.page;h+=`<div class="ph${s.page===curPage?' cur':''}" data-p="${s.page}"><button class="lnk" data-go="${s.page}">Slide ${s.page+1}</button></div>`}
+function renderTxList(){
+  const T=curTab,list=$('#txList'),A=T&&(T.audio||[]);const tx=T&&T.pdf?txGet(T):{recs:[],segs:[]};
+  let h='',lp=-2,lr=-1;const multi=tx.recs.length>1;
+  tx.segs.forEach((s,k)=>{if(s.r!==lr){lr=s.r;lp=-2;if(multi){const rc=tx.recs[s.r];h+=`<div class="ph">Recording ${s.r+1}${rc?' · '+esc(new Date(rc.at).toLocaleDateString())+' '+esc(new Date(rc.at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})):''}</div>`}}
+    if(s.page!==lp){lp=s.page;h+=s.page>=0?`<div class="ph${s.page===curPage?' cur':''}" data-p="${s.page}"><button class="lnk" data-go="${s.page}">Slide ${s.page+1}</button></div>`:''}
     h+=`<button class="txl" data-k="${k}" title="${A&&A[s.r]?'Play from here':'Go to slide'}"><time>${mmss(s.t)}</time><span>${esc(s.text)}</span></button>`});
   list.innerHTML=h;
-  $('#txCopy').disabled=$('#txSave').disabled=!segs.length;
+}
+function renderTx(){
+  const T=curTab;if(!$('#txList'))return;
+  const tx=T&&T.pdf?txGet(T):{recs:[],segs:[]},A=T&&(T.audio||[])||[];
+  const last=tx.recs.length-1,rc=tx.recs[last],aud=A[last],job=ASR.job&&ASR.job.T===T;
+  $('#recBtn2').textContent=REC.on?'Stop':'Start lecture';$('#recBtn2').disabled=!T||!T.pdf;
+  let st='';
+  if(REC.on&&REC.T===T)st=recStatus();else if(REC.on)st=`Recording in ${REC.T.fileName}`;
+  else if(!T||!T.pdf)st='Open a lecture PDF first.';
+  else if(!tx.recs.length)st='Press R at the start of the lecture. Margin notes which slide is on screen and when, and records the audio if this page may use the microphone. Afterwards, Whisper transcribes the audio here and puts each line under its slide.';
+  $('#txSt').textContent=st;
+  /* audio + transcribe controls for the latest recording */
+  const showA=!REC.on&&T&&T.pdf&&rc;$('#txAudioBox').classList.toggle('hide',!showA);
+  if(showA){const au=$('#txAudio');au.classList.toggle('hide',!aud);if(aud&&au.dataset.src!==aud.url){au.src=aud.url;au.dataset.src=aud.url}
+    $('#txAdd').textContent=aud?'Replace audio':'Add audio file';
+    $('#txGo').classList.toggle('hide',!aud||job);$('#txGo').textContent=tx.segs.some(s=>s.r===last)?'Transcribe again':'Transcribe';
+    $('#txStop').classList.toggle('hide',!job);$('#txSaveAudio').classList.toggle('hide',!aud||aud.saved);
+    $('#txOffRow').classList.toggle('hide',!(aud&&rc.audio!=='own'&&rc.log&&rc.log.length>1));$('#txOff').value=Math.round((rc.off||0)/1000);
+    if(aud&&ASR.ok===null)asrCheck();
+    const note=ASR.ok===false?'Transcribing needs Margin opened as a normal web page (inside Claude, the page cannot download the speech model). Or import a transcript made elsewhere, such as CLOVA Note.':'';
+    $('#txJob').textContent=job?ASR.msg||'':note}
+  $('#txCopy').disabled=$('#txSave').disabled=!tx.segs.length;
+  renderTxList();
 }
 $('#recBtn').onclick=toggleRec;$('#recBtn2').onclick=toggleRec;
+$('#txAdd').onclick=()=>$('#txFile').click();
+$('#txFile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f||!curTab)return;const tx=txOf(curTab);
+  const r=tx.recs.length?tx.recs.length-1:targetRec(),rc=tx.recs[r];setAudio(curTab,r,f,f.name.split('.').pop(),true);rc.audio='file';
+  /* guess when the recorder started: file time minus its length, compared with when R was pressed */
+  const probe=new Audio();probe.preload='metadata';probe.onloadedmetadata=()=>{const d=probe.duration;if(isFinite(d)&&rc.log&&rc.log.length){const g=(f.lastModified-d*1000)-rc.at;rc.off=Math.abs(g)<15*60000?Math.round(g):0;reassign(curTab,r);renderTx()}};probe.src=curTab.audio[r].url;
+  txChanged(curTab);asrCheck()};
+$('#txOff').onchange=e=>{const tx=txOf(curTab),r=tx.recs.length-1;tx.recs[r].off=(+e.target.value||0)*1000;reassign(curTab,r);txChanged(curTab)};
+$('#txGo').onclick=()=>transcribe(txOf(curTab).recs.length-1);
+$('#txStop').onclick=()=>{if(ASR.job){ASR.job.cancel=true;if(ASR.w){ASR.w.terminate();ASR.w=null}}};
+$('#txImport').onclick=()=>$('#txImpFile').click();
+$('#txImpFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f||!curTab)return;const segs=parseTranscript(await f.text());
+  if(!segs.length)return toast('No timed lines found in that file');const tx=txOf(curTab),r=tx.recs.length&&!tx.segs.some(s=>s.r===tx.recs.length-1)?tx.recs.length-1:targetRec(),rc=tx.recs[r];
+  tx.segs=tx.segs.filter(s=>s.r!==r).concat(segs.map(s=>({r,t:s.t,e:s.e,page:pageAt(rc,s.t),text:s.text.trim()})));tx.segs.sort((x,y)=>x.r-y.r||x.t-y.t);
+  txChanged(curTab);toast(`Imported ${segs.length} lines`)};
 $('#txList').addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){goPage(+g.dataset.go);return}
-  const b=e.target.closest('.txl');if(!b)return;const s=txOf(curTab).segs[+b.dataset.k];if(!s)return;goPage(s.page);
+  const b=e.target.closest('.txl');if(!b)return;const tx=txGet(curTab),s=tx.segs[+b.dataset.k];if(!s)return;if(s.page>=0)goPage(s.page);
   const a=(curTab.audio||[])[s.r];if(a){const au=$('#txAudio');if(au.dataset.src!==a.url){au.src=a.url;au.dataset.src=a.url}
-    const go=()=>{au.currentTime=Math.max(0,(s.t-(a.off||0))/1000-1.5);au.play().catch(()=>{})};au.readyState>0?go():au.addEventListener('loadedmetadata',go,{once:true})}});
+    const go=()=>{au.currentTime=Math.max(0,s.t/1000-1.5);au.play().catch(()=>{})};au.readyState>0?go():au.addEventListener('loadedmetadata',go,{once:true})}});
 $('#txCopy').onclick=()=>copyText(txText(curTab),'Transcript copied');
 $('#txSave').onclick=()=>dlText(curTab.fileName.replace(/\.pdf$/i,'')+' · transcript.txt',txText(curTab));
 async function saveAudio(T,a){const r=(T.audio||[]).indexOf(a),name=T.fileName.replace(/\.pdf$/i,'')+` · rec ${r+1}.${a.ext||'webm'}`;
   if(dlApi){try{await dlApi.save({filename:name,data:a.blob});a.saved=true;toast('Saved '+name)}catch(e){toast(e&&e.code==='declined'?'Audio not saved':'Saving audio failed')}return}
   const l=document.createElement('a');l.href=a.url;l.download=name;document.body.append(l);l.click();l.remove();a.saved=true}
-$('#txSaveAudio').onclick=async()=>{for(const a of (curTab.audio||[]))if(a)await saveAudio(curTab,a)};
-$('#txAttach').onclick=()=>$('#txFile').click();
-$('#txFile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f||!curTab)return;const tx=txOf(curTab);
-  const m=f.name.match(/rec (\d+)/),r=m?Math.min(+m[1]-1,tx.recs.length-1):Math.max(0,tx.recs.length-1);
-  curTab.audio=curTab.audio||[];curTab.audio[r]={blob:f,url:URL.createObjectURL(f),off:0,saved:true,ext:f.name.split('.').pop()};
-  toast(`Audio attached to recording ${r+1}. Click a line to play from there.`);renderTx()};
+$('#txSaveAudio').onclick=async()=>{for(const a of (curTab.audio||[]))if(a&&!a.saved)await saveAudio(curTab,a);renderTx()};
 
 /* ---------- find in PDF (⌘F) ---------- */
 /* Page text is read once per tab and cached. Matching ignores case and spaces, so "활동 전위" finds "활동전위". */
