@@ -139,6 +139,16 @@ body.nopanel aside{display:none}
 .warn{color:var(--acc);min-height:1em;margin:6px 0 0}
 .btn:disabled{opacity:.45;cursor:default}
 .hide{display:none!important}
+.findwrap{position:sticky;top:0;height:0;z-index:20}
+.find{position:absolute;right:14px;top:10px;display:flex;align-items:center;gap:2px;background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:3px 3px 3px 8px;box-shadow:0 2px 10px rgba(0,0,0,.08);max-width:calc(100% - 28px)}
+.find input{border:0;background:transparent;font-size:14px;width:200px;height:28px;outline:0;color:var(--ink);min-width:0}
+.find .fc{font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums;padding:0 6px;white-space:nowrap}
+.find .tb{height:28px;min-width:28px;padding:0 7px}
+.findo{position:absolute;right:14px;top:50px;font-size:12px;color:var(--mute);background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:5px 8px;max-width:320px}
+.findo button{border:0;background:none;color:var(--link);font-size:12px;padding:1px 0;display:block;text-align:left}
+.page .hits{position:absolute;inset:0;z-index:1;pointer-events:none;mix-blend-mode:multiply}
+.page .hits i{position:absolute;background:rgba(255,200,0,.38);border-radius:1px}
+.page .hits i.cur{background:rgba(179,54,31,.4);outline:1px solid var(--dot)}
 @media (max-width:820px){main{flex-direction:column}aside{width:auto;height:38vh;border-left:0;border-top:1px solid var(--line)}.tb kbd{display:none}.pside{display:none}}
 </style>
 </head>
@@ -171,12 +181,13 @@ body.nopanel aside{display:none}
 <div class="banner" id="banner"><span id="bannerText"></span><button class="btn" id="restore">Restore</button><button class="btn" id="dismiss">Dismiss</button></div>
 <main>
   <section id="view">
+    <div class="findwrap"><div class="find hide" id="find" role="search"><input id="fq" placeholder="Find in PDF" aria-label="Find in PDF" autocomplete="off" spellcheck="false"><span class="fc" id="fc" aria-live="polite"></span><button class="tb" id="fprev" title="Previous (⇧Enter)" aria-label="Previous match">↑</button><button class="tb" id="fnext" title="Next (Enter)" aria-label="Next match">↓</button><button class="tb" id="fclose" title="Close (Esc)" aria-label="Close search">×</button></div><div class="findo hide" id="findo"></div></div>
     <div class="empty" id="empty">
       <div class="drop" id="drop">
         <h1>Drop a lecture PDF here</h1>
         <p>Click anywhere on a page to pin a note. Save, and your notes travel inside the PDF. Open it here again and they come back in place.</p>
         <div class="row"><button class="btn primary" id="open2">Open PDF</button><button class="btn" id="openFolder2">Open a folder</button><button class="btn" id="sample">Try a sample</button></div>
-        <div class="keys"><b>N</b><span>Click to place a note, Enter to save it</span><b>P / H</b><span>Pen and highlighter (Shift draws straight)</span><b>E / V</b><span>Eraser, select text</span><b>L</b><span>Look up the selected word</span><b>B</b><span>Bookmark the current page</span><b>\</b><span>Hide or show the side panel</span><b>⌘Z / ⌘S</b><span>Undo, save PDF</span></div>
+        <div class="keys"><b>N</b><span>Click to place a note, Enter to save it</span><b>P / H</b><span>Pen and highlighter (Shift draws straight)</span><b>E / V</b><span>Eraser, select text</span><b>L</b><span>Look up the selected word</span><b>B</b><span>Bookmark the current page</span><b>⌘F</b><span>Find words in the PDF, across open tabs</span><b>\</b><span>Hide or show the side panel</span><b>⌘Z / ⌘S</b><span>Undo, save PDF</span></div>
       </div>
     </div>
   </section>
@@ -400,7 +411,7 @@ function activate(T){
   if(T){T.pagesEl.classList.remove('hide');document.title=T.fileName.replace(/\.pdf$/i,'')+' · Margin';
     if(!T.loaded&&!T.loading&&!T.failed)loadTab(T);else if(T.loaded)showDoc(T)}
   else{document.title='Margin PDF notes';renderPanel();updPg()}
-  renderTabs();
+  renderTabs();if(F.open)findRun(false);
 }
 async function closeTab(T){
   if(T.dirty&&!(await confirmBox(`${T.fileName} has unsaved notes. Close it anyway?`)))return;
@@ -484,10 +495,10 @@ function fitZoom(){const w=view.clientWidth-80;const pw=vps[0]?vps[0].width:612;
 function buildPages(){
   pageEls.forEach(d=>io.unobserve(d));visible.clear();pagesEl.innerHTML='';
   pageEls=vps.map((vp,i)=>{const d=document.createElement('div');d.className='page';d.dataset.i=i;d._t=curTab;
-    d.innerHTML=`<canvas></canvas><svg class="ink" viewBox="0 0 ${vp.width} ${vp.height}" preserveAspectRatio="none"></svg><div class="textLayer"></div><div class="dots"></div><div class="pside"><span class="pno">${i+1}</span><button class="bm" data-bm="${i}" aria-pressed="false" title="Bookmark page ${i+1} (B)" aria-label="Bookmark page ${i+1}"><svg viewBox="0 0 12 16" width="11" height="15"><path d="M1 1h10v14l-5-4-5 4z"/></svg></button></div>`;
+    d.innerHTML=`<canvas></canvas><svg class="ink" viewBox="0 0 ${vp.width} ${vp.height}" preserveAspectRatio="none"></svg><div class="hits"></div><div class="textLayer"></div><div class="dots"></div><div class="pside"><span class="pno">${i+1}</span><button class="bm" data-bm="${i}" aria-pressed="false" title="Bookmark page ${i+1} (B)" aria-label="Bookmark page ${i+1}"><svg viewBox="0 0 12 16" width="11" height="15"><path d="M1 1h10v14l-5-4-5 4z"/></svg></button></div>`;
     pagesEl.append(d);io.observe(d);return d});
   if(curTab)curTab.pageEls=pageEls;
-  sizePages();drawAll();updPg();
+  sizePages();drawAll();updPg();if(F.open)findRun(false);
 }
 function sizePages(){pageEls.forEach((d,i)=>{d.style.width=vps[i].width*scale+'px';d.style.height=vps[i].height*scale+'px'})}
 async function renderPage(i){
@@ -730,6 +741,8 @@ document.addEventListener('keydown',e=>{
   const typing=e.target.closest&&e.target.closest('input,textarea');
   const mod=e.metaKey||e.ctrlKey;
   if(mod&&e.key.toLowerCase()==='s'){e.preventDefault();if(editing)closeEditor();save();return}
+  if(e.key==='Escape'&&F.open&&!typing&&$('#modal').classList.contains('hide')){closeFind();return}
+  if(mod&&e.key.toLowerCase()==='f'&&!e.shiftKey&&!e.altKey){e.preventDefault();openFind();return}
   if(typing){if(mod&&e.key.toLowerCase()==='l'&&e.target===ed){e.preventDefault();lookupSel()}return}
   if(mod&&e.key.toLowerCase()==='z'){e.preventDefault();e.shiftKey?redo():undo();return}
   if(mod&&(e.key==='='||e.key==='+')){e.preventDefault();setZoom(scale*1.15);return}
@@ -775,6 +788,79 @@ async function save(){
   else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
   if(T===curTab)setDirty(false);else{T.dirty=false;renderTabs()}LS.del(dk);toast('Saved '+name+' with your notes');
 }
+
+/* ---------- find in PDF (⌘F) ---------- */
+/* Page text is read once per tab and cached. Matching ignores case and spaces, so "활동 전위" finds "활동전위". */
+const F={open:false,q:'',hits:[],k:-1,tok:0};
+function normCh(c){const l=c.toLowerCase();return l.length===1?l:c}
+async function pageText(T,i){
+  T.txt=T.txt||[];if(T.txt[i])return T.txt[i];
+  const page=await T.pdf.getPage(i+1),tc=await page.getTextContent();
+  let flat='',map=[];const items=[];
+  tc.items.forEach(it=>{if(!it.str)return;const ii=items.length;items.push({t:it.transform,w:it.width,h:it.height,n:it.str.length});
+    const str=it.str.normalize('NFC');[...str].forEach((c,ci)=>{if(/\s/.test(c))return;flat+=normCh(c);map.push([ii,ci])})});
+  return T.txt[i]={flat,map,items};
+}
+async function tabHits(T,q,tok){
+  const out=[];if(!T.pdf)return out;
+  for(let i=0;i<T.pdf.numPages;i++){const P=await pageText(T,i);if(tok!==F.tok)return null;
+    let at=P.flat.indexOf(q);while(at>=0){out.push({page:i,s:at,e:at+q.length});at=P.flat.indexOf(q,at+q.length)}}
+  return out;
+}
+function hitRects(T,h){
+  const P=T.txt[h.page],vp=T.vps[h.page],by=new Map();
+  for(let j=h.s;j<h.e;j++){const[ii,ci]=P.map[j];const r=by.get(ii);if(r){r[0]=Math.min(r[0],ci);r[1]=Math.max(r[1],ci+1)}else by.set(ii,[ci,ci+1])}
+  const rs=[];by.forEach(([a,b],ii)=>{const it=P.items[ii],[A,B,,D,E,Fy]=it.t,hgt=it.h||Math.hypot(A,B)||10,n=Math.max(1,it.n);
+    if(Math.abs(B)>Math.abs(A))return; /* skip rotated text */
+    const x0=E+it.w*a/n,x1=E+it.w*b/n;const r=vp.convertToViewportRectangle([x0,Fy-hgt*.22,x1,Fy+hgt*.88]);
+    const L=Math.min(r[0],r[2]),T2=Math.min(r[1],r[3]);rs.push([L/vp.width,T2/vp.height,Math.abs(r[2]-r[0])/vp.width,Math.abs(r[3]-r[1])/vp.height])});
+  return rs;
+}
+function drawHits(){
+  pageEls.forEach(d=>{const l=d.querySelector('.hits');if(l)l.innerHTML=''});
+  if(!F.open||!curTab)return;
+  F.hits.forEach((h,k)=>{const l=pageEls[h.page]&&pageEls[h.page].querySelector('.hits');if(!l)return;
+    (h.r=h.r||hitRects(curTab,h)).forEach(r=>{const i=document.createElement('i');if(k===F.k)i.className='cur';
+      i.style.cssText=`left:${r[0]*100}%;top:${r[1]*100}%;width:${r[2]*100}%;height:${r[3]*100}%`;l.append(i)})});
+}
+function findShow(){
+  const n=F.hits.length;$('#fc').textContent=!F.q?'':F.busy&&!n?'…':n?`${F.k+1} / ${n}`:'No matches';
+  drawHits();
+}
+function findGo(k){
+  const n=F.hits.length;if(!n)return;F.k=(k+n)%n;findShow();
+  const h=F.hits[F.k],d=pageEls[h.page];if(!d)return;const r=(h.r||[])[0];
+  const y=r?d.offsetTop+r[1]*d.offsetHeight:d.offsetTop,x=r?d.offsetLeft+r[0]*d.offsetWidth:0;
+  view.scrollTo({top:Math.max(0,y-view.clientHeight/3),left:Math.max(0,x-view.clientWidth/2),behavior:'auto'});
+}
+async function findRun(jump){
+  const q=[...$('#fq').value.normalize('NFC')].filter(c=>!/\s/.test(c)).map(normCh).join('');
+  const tok=++F.tok;F.q=q;F.hits=[];F.k=-1;$('#findo').classList.add('hide');
+  if(!q||!curTab||!curTab.pdf){F.busy=false;findShow();return}
+  F.busy=true;findShow();const T=curTab;
+  const hs=await tabHits(T,q,tok);if(!hs||tok!==F.tok||T!==curTab)return;
+  F.busy=false;F.hits=hs;
+  /* start from the page you are looking at */
+  const k=hs.findIndex(h=>h.page>=curPage);F.k=hs.length?(k<0?0:k):-1;
+  findShow();if(hs.length&&jump)findGo(F.k);
+  /* other open PDFs */
+  const others=[];for(const O of tabs){if(O===T||O.failed)continue;if(!O.pdf&&!O.loading){await loadTab(O);if(tok!==F.tok)return}if(!O.pdf)continue;const oh=await tabHits(O,q,tok);if(!oh||tok!==F.tok)return;if(oh.length)others.push([O,oh.length])}
+  const box=$('#findo');
+  if(others.length){box.innerHTML='Also in<br>'+others.map(([O,c])=>`<button data-tab="${esc(O.id)}">${esc(O.fileName)} (${c})</button>`).join('');box.classList.remove('hide')}
+}
+function openFind(){
+  const b=$('#find'),inp=$('#fq');const sel=String(window.getSelection()||'').trim().replace(/\s+/g,' ').slice(0,80);
+  if(sel&&!(editing&&document.activeElement===ed))inp.value=sel;
+  b.classList.remove('hide');F.open=true;inp.focus();inp.select();findRun(true);
+}
+function closeFind(){F.open=false;F.tok++;$('#find').classList.add('hide');$('#findo').classList.add('hide');drawHits()}
+let findT=0;
+$('#fq').addEventListener('input',()=>{clearTimeout(findT);findT=setTimeout(()=>findRun(true),180)});
+$('#fq').addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&!e.isComposing){e.preventDefault();if(F.q!==[...$('#fq').value.normalize('NFC')].filter(c=>!/\s/.test(c)).map(normCh).join(''))findRun(true);else findGo(F.k+(e.shiftKey?-1:1))}
+  else if(e.key==='Escape'){e.preventDefault();closeFind()}});
+$('#fnext').onclick=()=>findGo(F.k+1);$('#fprev').onclick=()=>findGo(F.k-1);$('#fclose').onclick=closeFind;
+$('#findo').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;const T=tabs.find(x=>x.id===b.dataset.tab);if(T){activate(T);setTimeout(()=>findRun(true),60)}});
 
 /* ---------- side panel ---------- */
 $$('.tabs button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
