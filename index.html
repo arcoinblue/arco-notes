@@ -139,6 +139,9 @@ body.nopanel aside{display:none}
 .warn{color:var(--acc);min-height:1em;margin:6px 0 0}
 .btn:disabled{opacity:.45;cursor:default}
 .hide{display:none!important}
+.txl mark{background:rgba(255,200,0,.35);color:inherit;border-bottom:1px solid #c79a00;border-radius:2px;cursor:pointer;padding:0 1px}
+.txl span[contenteditable=plaintext-only]{outline:1px solid var(--line);background:var(--bg);cursor:text}
+button.lnk{border:0;background:none;color:var(--link);font:inherit;padding:0;cursor:pointer}
 .rdot{width:8px;height:8px;border-radius:50%;border:1.5px solid currentColor;display:inline-block}
 body.rec #recBtn{color:var(--acc)}body.rec .rdot{background:var(--acc);border-color:var(--acc);animation:rp 1.6s ease-in-out infinite}
 @keyframes rp{50%{opacity:.35}}@media (prefers-reduced-motion:reduce){body.rec .rdot{animation:none}}
@@ -235,8 +238,15 @@ body.rec #recBtn{color:var(--acc)}body.rec .rdot{background:var(--acc);border-co
       </div>
       <input type="file" id="txFile" accept="audio/*,.webm,.m4a,.mp3,.wav,.ogg,.aac" hidden>
       <input type="file" id="txImpFile" accept=".srt,.vtt,.txt,text/plain" hidden>
+      <div id="fixBox" class="hide">
+        <div class="row"><button class="btn primary" id="txFix">Fix English terms with Claude</button><button class="btn hide" id="fixStop">Stop</button><span class="sp"></span><button class="btn hide" id="fixUndo" title="Back to the transcript as it came from Whisper">Undo fixes</button></div>
+        <div id="fixKey" class="hide"><p class="small">On this page Claude is reached with your own Anthropic API key. It is kept only in this browser and sent only to Anthropic. Create one at <a href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener">platform.claude.com</a>.</p>
+          <div class="row"><input class="in" id="fixKeyIn" type="password" placeholder="sk-ant-…" autocomplete="off" aria-label="Anthropic API key"><button class="btn" id="fixKeySave">Save</button></div></div>
+        <p class="small" id="fixSt" aria-live="polite"></p>
+      </div>
       <div id="txList"></div>
       <div class="row"><button class="btn" id="txCopy">Copy</button><button class="btn" id="txSave">Save .txt</button><span class="sp"></span><button class="btn" id="txImport" title="Import .srt, .vtt or a CLOVA Note .txt">Import transcript</button></div>
+      <p class="small"><button class="lnk hide" id="fixKeyForget">Remove my API key from this browser</button></p>
     </div>
     <div class="tab" id="t-abbr">
       <label class="ck"><input type="checkbox" id="optExpand"> Expand shortcuts as I type</label>
@@ -948,7 +958,7 @@ function renderTxList(){
   let h='',lp=-2,lr=-1;const multi=tx.recs.length>1;
   tx.segs.forEach((s,k)=>{if(s.r!==lr){lr=s.r;lp=-2;if(multi){const rc=tx.recs[s.r];h+=`<div class="ph">Recording ${s.r+1}${rc?' · '+esc(new Date(rc.at).toLocaleDateString())+' '+esc(new Date(rc.at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})):''}</div>`}}
     if(s.page!==lp){lp=s.page;h+=s.page>=0?`<div class="ph${s.page===curPage?' cur':''}" data-p="${s.page}"><button class="lnk" data-go="${s.page}">Slide ${s.page+1}</button></div>`:''}
-    h+=`<button class="txl" data-k="${k}" title="${A&&A[s.r]?'Play from here':'Go to slide'}"><time>${mmss(s.t)}</time><span>${esc(s.text)}</span></button>`});
+    h+=`<button class="txl" data-k="${k}" title="${A&&A[s.r]?'Play from here':'Go to slide'}"><time>${mmss(s.t)}</time><span>${s.unsure&&s.unsure.length?markText(s):esc(s.text)}</span></button>`});
   list.innerHTML=h;
 }
 function renderTx(){
@@ -972,6 +982,11 @@ function renderTx(){
     const note=ASR.ok===false?'Transcribing needs Margin opened as a normal web page (inside Claude, the page cannot download the speech model). Or import a transcript made elsewhere, such as CLOVA Note.':'';
     $('#txJob').textContent=job?ASR.msg||'':note}
   $('#txCopy').disabled=$('#txSave').disabled=!tx.segs.length;
+  const rs=tx.segs.filter(s=>s.r===last),fj=FIX.job&&FIX.job.T===T,nu=rs.reduce((n,s)=>n+(s.unsure||[]).length,0);
+  $('#fixBox').classList.toggle('hide',!(rs.length&&!REC.on&&!job));$('#txFix').classList.toggle('hide',!!fj);$('#fixStop').classList.toggle('hide',!fj);
+  $('#txFix').textContent=rs.some(s=>s.raw!=null)?'Fix again with Claude':'Fix English terms with Claude';$('#fixUndo').classList.toggle('hide',fj||!rs.some(s=>s.raw!=null));
+  $('#fixKeyForget').classList.toggle('hide',!keyGet());
+  if(!fj)fixMsg(nu?`${nu} term${nu>1?'s':''} to check, highlighted below. Click one to accept it, ⌥-click to keep what was heard, double-click a line to edit it.`:'');
   renderTxList();
 }
 $('#recBtn').onclick=toggleRec;$('#recBtn2').onclick=toggleRec;
@@ -999,6 +1014,100 @@ async function saveAudio(T,a){const r=(T.audio||[]).indexOf(a),name=T.fileName.r
   if(dlApi){try{await dlApi.save({filename:name,data:a.blob});a.saved=true;toast('Saved '+name)}catch(e){toast(e&&e.code==='declined'?'Audio not saved':'Saving audio failed')}return}
   const l=document.createElement('a');l.href=a.url;l.download=name;document.body.append(l);l.click();l.remove();a.saved=true}
 $('#txSaveAudio').onclick=async()=>{for(const a of (curTab.audio||[]))if(a&&!a.saved)await saveAudio(curTab,a);renderTx()};
+
+/* --- Claude fixes the transcript ---
+   Korean-only speech recognition writes the English terms in Hangul. Claude gets each group of lines with the slides
+   that were on screen (image + text) and the student's word sets, restores the terms, and marks what it is unsure of.
+   Inside Claude this uses the page's own Claude access; on a normal web page it calls the Anthropic API with the
+   student's key, which stays in this browser. */
+const FIX={sdk:window.MARGIN_SDK||'https://cdn.jsdelivr.net/npm/@anthropic-ai/sdk@1.13.0/+esm',model:'claude-opus-5-5',job:null};
+const keyGet=()=>{try{return localStorage.getItem('margin:apikey')||''}catch(e){return ''}};
+const keySet=v=>{try{v?localStorage.setItem('margin:apikey',v):localStorage.removeItem('margin:apikey')}catch(e){}};
+const FIX_SYS=`You correct machine transcripts of Korean medical-school lectures.
+The transcript came from Korean-only speech recognition, so English terms the lecturer said are written in Hangul by sound, for example 인미노글러블린 = immunoglobulin, 트랜스페린 = transferrin, 스펀하고 우스아잇 = sperm하고 oocyte, 레프트 칼럼 = left column.
+For each line:
+- Restore such terms to English, spelled as on the slides when the slide shows them. Keep Korean particles attached (콜라젠이 → collagen이).
+- Keep the Korean wording. Fix a Korean word only when it is clearly misheard. Fix spacing only where it is wrong.
+- Do not translate Korean into English, summarize, reorder, merge lines, add or drop content.
+- Terms the lecturer said in Korean (e.g. 수용체, 정자) stay Korean.
+Return only the lines you changed, each with its index i and the full corrected text.
+In "unsure" list every change you are not confident about, as {"now": the words in your corrected text, "was": the original words}. Prefer marking to guessing; leave a line unchanged when nothing fits.`;
+const FIX_SCHEMA={type:'object',additionalProperties:false,required:['lines'],properties:{lines:{type:'array',items:{type:'object',additionalProperties:false,required:['i','text','unsure'],
+  properties:{i:{type:'integer'},text:{type:'string'},unsure:{type:'array',items:{type:'object',additionalProperties:false,required:['now','was'],properties:{now:{type:'string'},was:{type:'string'}}}}}}}}};
+function glossary(){const seen=new Set(),out=[];allSets().filter(setOn).forEach(x=>{x.words.forEach(w=>{if(!seen.has(w)){seen.add(w);out.push(w)}});Object.values(x.abbr).forEach(w=>{if(!seen.has(w)){seen.add(w);out.push(w)}})});return out.join('\n')}
+async function slideText(T,i){const page=await T.pdf.getPage(i+1),tc=await page.getTextContent();return tc.items.map(x=>x.str+(x.hasEOL?'\n':' ')).join('').replace(/[ \t]+/g,' ').trim().slice(0,3000)}
+async function slideImage(T,i){const page=await T.pdf.getPage(i+1),v0=page.getViewport({scale:1}),vp=page.getViewport({scale:Math.min(2,1100/v0.width)});
+  const c=document.createElement('canvas');c.width=Math.round(vp.width);c.height=Math.round(vp.height);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);
+  await page.render({canvasContext:g,viewport:vp}).promise;return new Promise(r=>c.toBlob(r,'image/jpeg',.8))}
+const b64=blob=>new Promise((res,rej)=>{const f=new FileReader();f.onload=()=>res(String(f.result).split(',')[1]);f.onerror=rej;f.readAsDataURL(blob)});
+/* groups of lines (by slide) small enough for one request */
+function fixChunks(segs){const C=[];let cur=null;
+  segs.forEach(({s,k})=>{const slides=cur?new Set(cur.map(x=>x.s.page)):new Set();
+    if(!cur||cur.length>=45||cur.reduce((n,x)=>n+x.s.text.length,0)>5000||(!slides.has(s.page)&&slides.size>=6)){cur=[];C.push(cur)}cur.push({s,k})});return C}
+async function fixCall(T,chunk,engine,signal){
+  const pages=[...new Set(chunk.map(x=>x.s.page).filter(p=>p>=0))];
+  const lines=chunk.map(x=>({i:x.k,slide:x.s.page+1,text:x.s.raw??x.s.text}));
+  const intro=`Lecture: ${T.fileName}\nSlides shown with these lines: ${pages.map(p=>p+1).join(', ')||'unknown'}`;
+  const ask=`Transcript lines (JSON):\n${JSON.stringify(lines)}\n\nAnswer with JSON only: {"lines":[{"i":…,"text":"…","unsure":[{"now":"…","was":"…"}]}]}`;
+  const texts=[];for(const p of pages)texts.push(`Slide ${p+1} text:\n${await slideText(T,p)||'(no text layer; see the image)'}`);
+  const imgs=[];for(const p of pages)imgs.push(await slideImage(T,p));
+  if(engine==='sample'){
+    const r=await sample(`${FIX_SYS}\n\nGlossary of terms this student uses (one per line):\n${glossary()}\n\n${intro}\nThe attached images are these slides, in order.\n\n${texts.join('\n\n')}\n\n${ask}`,{images:imgs,modelTier:'complex',signal,cache:false});
+    return parseFix(r.text)}
+  const mod=await import(FIX.sdk),Anthropic=mod.default||mod.Anthropic;
+  const client=new Anthropic({apiKey:keyGet(),dangerouslyAllowBrowser:true});
+  const content=[{type:'text',text:intro}];
+  for(let j=0;j<pages.length;j++){content.push({type:'text',text:texts[j]});content.push({type:'image',source:{type:'base64',media_type:'image/jpeg',data:await b64(imgs[j])}})}
+  content.push({type:'text',text:ask});
+  const msg=await client.beta.messages.stream({model:FIX.model,max_tokens:32000,betas:['server-side-fallback-2026-07-01'],fallbacks:'default',
+    output_config:{effort:'medium',format:{type:'json_schema',schema:FIX_SCHEMA}},
+    system:[{type:'text',text:FIX_SYS+`\n\nGlossary of terms this student uses (one per line):\n${glossary()}`,cache_control:{type:'ephemeral'}}],
+    messages:[{role:'user',content}]},{signal}).finalMessage();
+  if(msg.stop_reason==='refusal')throw new Error('Claude declined this part');
+  if(msg.stop_reason==='max_tokens')throw new Error('answer was cut off');
+  return parseFix(msg.content.filter(b=>b.type==='text').map(b=>b.text).join(''))}
+function parseFix(t){const a=t.indexOf('{'),b=t.lastIndexOf('}');const o=JSON.parse(t.slice(a,b+1));if(!o||!Array.isArray(o.lines))throw new Error('unexpected answer');return o.lines}
+async function fixTranscript(){
+  const T=curTab;if(!T||FIX.job)return;const tx=txOf(T),r=tx.recs.length-1;
+  const engine=sample?'sample':(keyGet()?'api':null);
+  if(!engine){$('#fixKey').classList.remove('hide');$('#fixKeyIn').focus();return}
+  const segs=tx.segs.map((s,k)=>({s,k})).filter(x=>x.s.r===r);if(!segs.length)return;
+  const chunks=fixChunks(segs),ac=new AbortController();FIX.job={T,ac};renderTx();let done=0,changed=0,unsure=0,failed=0;
+  try{
+    for(const ch of chunks){if(ac.signal.aborted)break;
+      fixMsg(`Claude is checking the English terms: part ${done+1} of ${chunks.length}`);
+      try{const out=await fixCall(T,ch,engine,ac.signal);
+        out.forEach(o=>{const s=tx.segs[o.i];if(!s||s.r!==r||typeof o.text!=='string'||!o.text.trim())return;if(s.raw==null)s.raw=s.text;
+          s.text=o.text.trim();s.unsure=(o.unsure||[]).filter(u=>u&&u.now&&s.text.includes(u.now));changed++;unsure+=s.unsure.length});
+        txChanged(T)}
+      catch(e){if(ac.signal.aborted)break;failed++;console.error(e);
+        const m=String(e&&e.message||e);if(/401|authentication|invalid x-api-key/i.test(m)){keySet('');throw new Error('the API key was not accepted. Enter it again.')}
+        if(/Failed to fetch|NetworkError|Content Security/i.test(m)&&engine==='api')throw new Error('this page cannot reach the Anthropic API here')
+        if(/credit|billing|402/i.test(m))throw new Error('the API account has no credit left')}
+      done++}
+    toast(ac.signal.aborted?'Stopped':`Fixed ${changed} line${changed===1?'':'s'}`+(unsure?`, ${unsure} term${unsure>1?'s':''} to check`:'')+(failed?`, ${failed} part${failed>1?'s':''} failed`:''));
+  }catch(e){toast('Claude could not fix the transcript: '+e.message)}
+  FIX.job=null;fixMsg('');renderTx();
+}
+function fixMsg(t){const e=$('#fixSt');if(e)e.textContent=t}
+$('#txFix').onclick=fixTranscript;
+$('#fixStop').onclick=()=>{if(FIX.job)FIX.job.ac.abort()};
+$('#fixKeySave').onclick=()=>{const v=$('#fixKeyIn').value.trim();if(!/^sk-ant-/.test(v))return toast('That does not look like an Anthropic API key (sk-ant-…)');keySet(v);$('#fixKeyIn').value='';$('#fixKey').classList.add('hide');renderTx();fixTranscript()};
+$('#fixKeyForget').onclick=()=>{keySet('');toast('API key removed from this browser');renderTx()};
+$('#fixUndo').onclick=()=>{const T=curTab,tx=txOf(T),r=tx.recs.length-1;tx.segs.forEach(s=>{if(s.r===r&&s.raw!=null){s.text=s.raw;delete s.raw;delete s.unsure}});txChanged(T);toast('Back to the original transcript')};
+/* review: click a marked term to accept it, ⌥-click to put back what was heard, double-click a line to edit it */
+function markText(s){let h='',rest=s.text;const U=(s.unsure||[]).slice();
+  while(U.length){let best=-1,u=null;U.forEach(x=>{const p=rest.indexOf(x.now);if(p>=0&&(best<0||p<best)){best=p;u=x}});if(!u)break;U.splice(U.indexOf(u),1);
+    h+=esc(rest.slice(0,best))+`<mark data-u="${esc(u.now)}" title="Heard: ${esc(u.was)} · click to accept, ⌥-click to keep what was heard">${esc(u.now)}</mark>`;rest=rest.slice(best+u.now.length)}
+  return h+esc(rest)}
+$('#txList').addEventListener('click',e=>{const m=e.target.closest('mark[data-u]');if(!m)return;e.stopPropagation();
+  const s=txOf(curTab).segs[+m.closest('.txl').dataset.k],u=(s.unsure||[]).find(x=>x.now===m.dataset.u);if(!u)return;
+  if(e.altKey){const p=s.text.indexOf(u.now);if(p>=0)s.text=s.text.slice(0,p)+u.was+s.text.slice(p+u.now.length)}
+  s.unsure=s.unsure.filter(x=>x!==u);txChanged(curTab)},true);
+$('#txList').addEventListener('dblclick',e=>{const b=e.target.closest('.txl');if(!b)return;const sp=b.querySelector('span');const s=txOf(curTab).segs[+b.dataset.k];
+  sp.textContent=s.text;sp.contentEditable='plaintext-only';sp.focus();const done=save=>{sp.contentEditable='false';sp.onkeydown=sp.onblur=null;
+    if(save){const v=sp.textContent.trim();if(v&&v!==s.text){if(s.raw==null)s.raw=s.text;s.text=v;s.unsure=(s.unsure||[]).filter(u=>v.includes(u.now))}}txChanged(curTab)};
+  sp.onkeydown=k=>{if(k.key==='Enter'&&!k.isComposing){k.preventDefault();done(true)}else if(k.key==='Escape'){k.preventDefault();done(false)}k.stopPropagation()};sp.onblur=()=>done(true)});
 
 /* ---------- find in PDF (⌘F) ---------- */
 /* Page text is read once per tab and cached. Matching ignores case and spaces, so "활동 전위" finds "활동전위". */
