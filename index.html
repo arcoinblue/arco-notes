@@ -187,6 +187,7 @@ body.rec #recBtn{color:var(--acc)}body.rec .rdot{background:var(--acc);border-co
   <div class="grp" id="swatches" role="group" aria-label="Colour"></div>
   <input type="range" id="width" min="1" max="30" step="1" title="Width" aria-label="Width">
   <button class="tb" id="lookupBtn" data-keep title="Look up selected word (L)">Look up <kbd>L</kbd></button>
+  <button class="tb" id="defineBtn" data-keep title="Add a short definition from Claude as a note beside the selected term (D)">Define <kbd>D</kbd></button>
   <button class="tb" id="recBtn" data-keep title="Start a lecture: log slides and record audio (R)"><span class="rdot"></span><span id="recLbl">Rec</span></button>
   <span class="sp"></span>
   <button class="tb" id="zout" title="Zoom out" aria-label="Zoom out">−</button>
@@ -206,7 +207,7 @@ body.rec #recBtn{color:var(--acc)}body.rec .rdot{background:var(--acc);border-co
         <h1>Drop a lecture PDF here</h1>
         <p>Click anywhere on a page to pin a note. Save, and your notes travel inside the PDF. Open it here again and they come back in place.</p>
         <div class="row"><button class="btn primary" id="open2">Open PDF</button><button class="btn" id="openFolder2">Open a folder</button><button class="btn" id="sample">Try a sample</button></div>
-        <div class="keys"><b>N</b><span>Click to place a note, Enter to save it</span><b>P / H</b><span>Pen and highlighter (Shift draws straight)</span><b>E / V</b><span>Eraser, select text</span><b>L</b><span>Look up the selected word</span><b>B</b><span>Bookmark the current page</span><b>⌘F</b><span>Find words in the PDF, across open tabs</span><b>R</b><span>Start a lecture: log slides, record, transcribe after</span><b>\</b><span>Hide or show the side panel</span><b>⌘Z / ⌘S</b><span>Undo, save PDF</span></div>
+        <div class="keys"><b>N</b><span>Click to place a note, Enter to save it</span><b>P / H</b><span>Pen and highlighter (Shift draws straight)</span><b>E / V</b><span>Eraser, select text</span><b>L</b><span>Look up the selected word</span><b>D</b><span>Define the selected term: Claude adds a short note beside it</span><b>B</b><span>Bookmark the current page</span><b>⌘F</b><span>Find words in the PDF, across open tabs</span><b>R</b><span>Start a lecture: log slides, record, transcribe after</span><b>\</b><span>Hide or show the side panel</span><b>⌘Z / ⌘S</b><span>Undo, save PDF</span></div>
       </div>
     </div>
   </section>
@@ -226,7 +227,9 @@ body.rec #recBtn{color:var(--acc)}body.rec .rdot{background:var(--acc);border-co
     <div class="tab" id="t-look">
       <form id="lookForm" class="row" style="margin-top:0"><input class="in" id="term" placeholder="Word or phrase" aria-label="Term"><button class="btn" type="submit">Go</button></form>
       <p class="small" style="margin:4px 0 0">Select a word in a note, or in the PDF with the text tool (V), then press L.</p>
-      <button class="btn hide" id="askDef" style="margin-top:10px;width:100%">Quick definition from Claude</button>
+      <button class="btn" id="askDef" style="margin-top:10px;width:100%">Quick definition from Claude</button>
+      <div id="defKey" class="hide"><p class="small">On this page Claude is reached with your own Anthropic API key. It is kept only in this browser and sent only to Anthropic. Create one at <a href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener">platform.claude.com</a>.</p>
+        <div class="row"><input class="in" id="defKeyIn" type="password" placeholder="sk-ant-…" autocomplete="off" aria-label="Anthropic API key"><button class="btn" id="defKeySave">Save</button></div></div>
       <div class="def" id="def"></div>
       <div class="links" id="links"></div>
     </div>
@@ -374,7 +377,7 @@ function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clea
 let dlApi=null,sample=null;
 if(window.claude&&claude.use){
   claude.use('downloads').then(x=>dlApi=x).catch(()=>{});
-  claude.use('sample').then(x=>{sample=x;if(x){$('#askDef').classList.remove('hide');$('#genBox').classList.remove('hide')}}).catch(()=>{});
+  claude.use('sample').then(x=>{sample=x;if(x){$('#genBox').classList.remove('hide')}}).catch(()=>{});
 }
 
 /* ---------- opening ---------- */
@@ -794,6 +797,7 @@ document.addEventListener('keydown',e=>{
   const k=e.key.toLowerCase(),m={n:'note',p:'pen',h:'hl',e:'erase',v:'select'}[k];
   if(m){setMode(m);return}
   if(k==='l'){lookupSel();return}
+  if(k==='d'){e.preventDefault();defineSel();return}
   if(k==='b'){toggleBm(curPage);return}
   if(k==='r'){toggleRec();return}
   if(e.key==='\\'){setPanel(S.panel===false);return}
@@ -1289,9 +1293,51 @@ function lookupSel(){
 $('#lookupBtn').addEventListener('pointerdown',e=>e.preventDefault());
 $('#lookupBtn').onclick=lookupSel;
 $('#lookForm').onsubmit=e=>{e.preventDefault();setTerm($('#term').value.trim())};
-$('#askDef').onclick=async()=>{const t=$('#term').value.trim();if(!t||!sample)return;const d=$('#def');d.style.display='block';d.textContent='Thinking…';
-  try{const r=await sample(`Give a concise medical-student-level definition of "${t}" in 2-4 sentences: what it is, key mechanism or clinical relevance. Plain text, no markdown.`,{modelTier:'quick',onText:({text})=>{d.textContent=text}});d.textContent=r.text}
-  catch(e){d.textContent=e&&e.code==='rate_limited'?'Too many requests, try again shortly.':'Not available right now.'}};
+/* define: a quick model writes a short definition of a flagged term, using the slide's text as context */
+const DEF={model:'claude-haiku-5-5',wait:null};
+const DEF_SYS=`You write very short definitions for a Korean medical student's lecture notes.
+Define the term as it is used on this slide, in 1-3 plain sentences: what it is, and the key mechanism or clinical point the slide is about. Answer in English, keeping Korean terms where the slide uses them. Plain text only: no markdown, no heading, do not repeat the term at the start.`;
+async function defineCall(term,ctx){
+  const prompt=`${ctx?`Slide text (context):\n${ctx}\n\n`:''}Term: ${term}`;
+  if(sample){const r=await sample(`${DEF_SYS}\n\n${prompt}`,{modelTier:'quick'});return String(r.text||'').trim()}
+  const mod=await import(FIX.sdk),Anthropic=mod.default||mod.Anthropic;
+  const client=new Anthropic({apiKey:keyGet(),dangerouslyAllowBrowser:true});
+  const msg=await client.messages.create({model:DEF.model,max_tokens:2000,output_config:{effort:'low'},system:DEF_SYS,messages:[{role:'user',content:prompt}]});
+  if(msg.stop_reason==='refusal')throw new Error('Claude declined this term');
+  return msg.content.filter(b=>b.type==='text').map(b=>b.text).join('').trim()}
+function defErr(e){const m=String(e&&e.message||e);console.error(e);
+  if(e&&e.code==='rate_limited'||/429|rate/i.test(m))return 'too many requests, try again shortly';
+  if(/401|authentication|invalid x-api-key/i.test(m)){keySet('');return 'the API key was not accepted. Enter it again'}
+  if(/Failed to fetch|NetworkError/i.test(m))return 'Claude could not be reached from this page';
+  return m.slice(0,120)}
+function needKey(retry){if(sample||keyGet())return false;DEF.wait=retry;showTab('look');$('#defKey').classList.remove('hide');$('#defKeyIn').focus();toast('Enter your Anthropic API key to use Claude here');return true}
+$('#defKeySave').onclick=()=>{const v=$('#defKeyIn').value.trim();if(!/^sk-ant-/.test(v))return toast('That does not look like an Anthropic API key (sk-ant-…)');
+  keySet(v);$('#defKeyIn').value='';$('#defKey').classList.add('hide');renderTx();const f=DEF.wait;DEF.wait=null;if(f)f()};
+$('#defKeyIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#defKeySave').click()}});
+function selOnPage(){const sel=window.getSelection();if(!sel||sel.isCollapsed||!sel.rangeCount)return null;
+  const rg=sel.getRangeAt(0),el=rg.commonAncestorContainer.nodeType===1?rg.commonAncestorContainer:rg.commonAncestorContainer.parentElement;
+  const pg=el&&el.closest('.page');if(!pg)return null;const i=+pg.dataset.i,vp=vps[i];if(!vp)return null;
+  const t=String(sel).trim().replace(/\s+/g,' ');if(!t)return null;
+  const rs=[...rg.getClientRects()].filter(r=>r.width&&r.height),last=rs[rs.length-1]||rg.getBoundingClientRect(),P=pg.getBoundingClientRect();
+  const x=Math.min(vp.width-4,(last.right-P.left)/P.width*vp.width+6),y=((last.top+last.bottom)/2-P.top)/P.height*vp.height;
+  return {i,t,x,y}}
+async function defineSel(s0){
+  const T=curTab;if(!T)return toast('Open a PDF first');
+  const s=s0&&s0.T===T?s0:selOnPage();if(!s)return toast('Select a term in the PDF with the text tool (V), then press D');
+  if(s.t.length>80)return toast('Select a shorter term (a word or short phrase)');
+  if(needKey(()=>defineSel({...s,T})))return;
+  window.getSelection().removeAllRanges();
+  snapshot();const n={id:uid(),page:s.i,x:r1(s.x),y:r1(s.y),text:`${s.t}: …`,color:S.note.color,at:Date.now()};data.notes.push(n);changed();drawDots(s.i);
+  const put=txt=>{const D=T===curTab?data:T.data,m=D.notes.find(x=>x.id===n.id);if(!m||m.text!==`${s.t}: …`)return;if(txt==null)D.notes=D.notes.filter(x=>x!==m);else m.text=txt;
+    if(T===curTab){changed();drawDots(m.page)}else{T.dirty=true;renderTabs()}};
+  try{let ctx='';try{ctx=await slideText(T,s.i)}catch(e){}
+    const d=await defineCall(s.t,ctx);put(d?`${s.t}: ${d}`:`${s.t}: (no definition)`)}
+  catch(e){put(null);toast('No definition: '+defErr(e))}}
+$('#defineBtn').addEventListener('pointerdown',e=>e.preventDefault());
+$('#defineBtn').onclick=()=>defineSel();
+$('#askDef').onclick=async()=>{const t=$('#term').value.trim();if(!t)return toast('Type or select a term first');if(needKey(()=>$('#askDef').click()))return;
+  const d=$('#def');d.style.display='block';d.textContent='Thinking…';
+  try{d.textContent=await defineCall(t,'')}catch(e){d.textContent='Not available right now: '+defErr(e)}};
 
 /* shortcuts tab */
 const al=$('#abbrList');
